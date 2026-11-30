@@ -1,0 +1,97 @@
+---
+import type { Locale, About } from '../../lib/types';
+import type { CitationManager } from '../../lib/citations';
+import MetricBox from '../MetricBox.astro';
+import { getUiStrings } from '../../lib/content';
+
+interface Props {
+  about: About;
+  title: string;
+  locale: Locale;
+  citationManager: CitationManager;
+}
+
+const { about, title, locale, citationManager } = Astro.props;
+const ui = getUiStrings(locale);
+---
+
+<section id="about" class="biome-section" data-biome="forest">
+  <div class="container">
+    <h2>{title}</h2>
+
+    <div class="about-grid">
+      <div class="about-bio-wrap">
+        <p class="content-p about-bio">{about.bio[locale]}</p>
+        <div class="building-card card">
+          <span class="building-label">
+            <span class="building-icon" aria-hidden="true">&#9656;</span>
+            {locale === 'en' ? 'Currently building' : 'Đang phát triển'}:
+          </span>
+          <p class="building-text">{about.currentlyBuilding[locale]}</p>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        {about.metrics.map((m) => (
+          <MetricBox
+            value={m.value}
+            label={m.label[locale]}
+            cite={m.cite}
+            locale={locale}
+            citationManager={citationManager}
+            viewSourceText={ui['refs.viewSource']}
+          />
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .about-bio {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  .building-card {
+    padding: 1.25rem 1.5rem;
+    border-left: 3px solid var(--biome-accent);
+  }
+  .building-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--biome-accent);
+    margin-bottom: 0.35rem;
+  }
+  .building-icon {
+    font-size: 0.75rem;
+  }
+  .building-text {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--biome-text);
+  }
+  .metrics-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 820px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

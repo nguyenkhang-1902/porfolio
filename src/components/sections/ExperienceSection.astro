@@ -1,0 +1,115 @@
+---
+import type { Locale, ExperienceData } from '../../lib/types';
+import type { CitationManager } from '../../lib/citations';
+import { renderRichText } from '../../lib/citations';
+import { getUiStrings } from '../../lib/content';
+
+interface Props {
+  experience: ExperienceData;
+  title: string;
+  locale: Locale;
+  citationManager: CitationManager;
+}
+
+const { experience, title, locale, citationManager } = Astro.props;
+const ui = getUiStrings(locale);
+---
+
+<section id="experience" class="biome-section" data-biome="earth">
+  <div class="container">
+    <h2>{title}</h2>
+
+    <div class="experience-list">
+      {experience.roles.map((role) => {
+        const roleTitle = role.title[locale] || role.title.en;
+        const rolePeriod = role.period[locale] || role.period.en;
+        const roleSummary = role.summary[locale] || role.summary.en;
+
+        return (
+          <article class="role-card card">
+            <header class="role-header">
+              <div class="role-title-wrap">
+                <h3 class="role-title">{roleTitle}</h3>
+                <span class="role-company">{role.company}</span>
+              </div>
+              <div class="role-meta">
+                <span class="role-period mono-num">{rolePeriod}</span>
+                <span class="role-location">&bull; {role.location}</span>
+              </div>
+            </header>
+
+            <p class="role-summary">{roleSummary}</p>
+
+            <ul class="role-highlights content-list">
+              {role.highlights.map((hl) => {
+                const text = hl[locale] || hl.en;
+                const rendered = renderRichText(text, locale, citationManager, ui['refs.viewSource']);
+                return <li set:html={rendered} />;
+              })}
+            </ul>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .role-card {
+    padding: 2.25rem;
+  }
+  .role-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--biome-border);
+  }
+  .role-title-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .role-title {
+    font-size: 1.35rem;
+    color: var(--biome-text);
+  }
+  .role-company {
+    font-size: 1.05rem;
+    color: var(--biome-accent);
+    font-weight: 500;
+  }
+  .role-meta {
+    font-size: 0.875rem;
+    color: var(--biome-muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .role-summary {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--biome-muted);
+    margin-bottom: 1.5rem;
+  }
+  .role-highlights {
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .role-highlights li {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--biome-text);
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+import type { Locale, SkillsData } from '../../lib/types';
+import { getUiStrings } from '../../lib/content';
+
+interface Props {
+  skills: SkillsData;
+  title: string;
+  locale: Locale;
+}
+
+const { skills, title, locale } = Astro.props;
+const ui = getUiStrings(locale);
+const workBase = locale === 'en' ? '/work' : '/vi/work';
+
+function getEvidenceHref(target: { type: string; id?: string; url?: string }): string {
+  if (target.type === 'project' && target.id) {
+    return `${workBase}/${target.id}`;
+  }
+  if (target.type === 'section' && target.id) {
+    return `#${target.id}`;
+  }
+  if (target.type === 'external' && target.url) {
+    return target.url;
+  }
+  return '#';
+}
+---
+
+<section id="skills" class="biome-section" data-biome="earth">
+  <div class="container">
+    <h2>{title}</h2>
+
+    <div class="skills-groups-grid">
+      {skills.groups.map((group) => {
+        const groupTitle = group.title[locale] || group.title.en;
+        return (
+          <div class="skill-group-card card">
+            <h3 class="skill-group-title">{groupTitle}</h3>
+            <ul class="skills-list">
+              {group.skills.map((skill) => (
+                <li class="skill-item">
+                  <span class="skill-name">{skill.name}</span>
+                  <div class="evidence-tags">
+                    {skill.evidence.map((evKey) => {
+                      const ev = skills.evidence[evKey];
+                      if (!ev) return null;
+                      const label = ev.label[locale] || ev.label.en;
+                      const href = getEvidenceHref(ev.target);
+                      const isExternal = ev.target.type === 'external';
+
+                      return (
+                        <a
+                          href={href}
+                          class="evidence-chip"
+                          target={isExternal ? '_blank' : undefined}
+                          rel={isExternal ? 'noopener noreferrer' : undefined}
+                          title={`${ui['skills.usedIn']}: ${label}`}
+                        >
+                          <span class="evidence-prefix">{ui['skills.usedIn']}</span>
+                          <span class="evidence-label">{label}</span>
+                          {isExternal && <span aria-hidden="true">&nearr;</span>}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills-groups-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.75rem;
+  }
+  .skill-group-card {
+    padding: 1.75rem;
+  }
+  .skill-group-title {
+    font-size: 1.15rem;
+    color: var(--biome-accent);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--biome-border);
+  }
+  .skills-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .skill-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--biome-text);
+  }
+  .evidence-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .evidence-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    color: var(--biome-muted);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--biome-border);
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+  }
+  .evidence-chip:hover {
+    color: var(--biome-accent);
+    border-color: var(--biome-accent);
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .evidence-prefix {
+    opacity: 0.6;
+    font-size: 0.7rem;
+  }
+  .evidence-label {
+    font-weight: 500;
+  }
+</style>

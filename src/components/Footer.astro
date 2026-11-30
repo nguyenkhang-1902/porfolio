@@ -1,0 +1,21 @@
+---
+import type { Locale } from '../lib/types';
+import { getUiStrings } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUiStrings(locale);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <p>{ui['footer.builtWith']}</p>
+    <p style="margin-top: 0.5rem; opacity: 0.7; font-size: 0.8125rem;">
+      &copy; {year} Khang Nguyen. Forest &rarr; Earth &rarr; Water.
+    </p>
+  </div>
+</footer>

@@ -1,0 +1,148 @@
+---
+import type { Locale, Profile } from '../../lib/types';
+import type { CitationManager } from '../../lib/citations';
+import { renderRichText } from '../../lib/citations';
+import { getUiStrings } from '../../lib/content';
+
+interface Props {
+  profile: Profile;
+  locale: Locale;
+  citationManager: CitationManager;
+}
+
+const { profile, locale, citationManager } = Astro.props;
+const ui = getUiStrings(locale);
+const introHtml = renderRichText(profile.intro[locale], locale, citationManager, ui['refs.viewSource']);
+const cvHref = profile.cv[locale] || profile.cv.en;
+---
+
+<section id="hero" class="biome-section" data-biome="forest">
+  <div class="container hero-container">
+    <div class="hero-eyebrow-wrap">
+      <span class="hero-badge">{profile.eyebrow[locale]}</span>
+      {profile.availability[locale] && (
+        <span class="hero-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          {profile.availability[locale]}
+        </span>
+      )}
+    </div>
+
+    <h1 class="hero-name">{profile.name}</h1>
+    <p class="hero-tagline">{profile.tagline[locale]}</p>
+
+    <div class="hero-intro content-p" set:html={introHtml} />
+
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-primary">{ui['hero.ctaWork']}</a>
+      <a href={cvHref} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+        <span aria-hidden="true">&darr;</span> {ui['hero.ctaCv']}
+      </a>
+      <a href="#contact" class="btn btn-ghost">{ui['hero.ctaContact']}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  .hero-eyebrow-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .hero-badge {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--biome-accent);
+  }
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8125rem;
+    color: var(--biome-muted);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.2rem 0.65rem;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--biome-border);
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    box-shadow: 0 0 8px rgba(74, 222, 128, 0.6);
+  }
+  .hero-name {
+    margin-bottom: 0.5rem;
+    color: var(--biome-text);
+  }
+  .hero-tagline {
+    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    font-family: var(--font-display);
+    color: var(--biome-muted);
+    margin-bottom: 1.75rem;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.35;
+  }
+  .hero-intro {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    max-width: 48rem;
+    margin-bottom: 2.25rem;
+    color: var(--biome-text);
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 1.4rem;
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--biome-accent);
+    color: #0c140f;
+    border: 1px solid transparent;
+  }
+  .btn-primary:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    background: var(--biome-surface);
+    color: var(--biome-text);
+    border: 1px solid var(--biome-border);
+  }
+  .btn-secondary:hover {
+    background: var(--biome-surface-hover);
+    border-color: var(--biome-accent);
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--biome-muted);
+    border: 1px solid transparent;
+  }
+  .btn-ghost:hover {
+    color: var(--biome-text);
+  }
+</style>

@@ -1,0 +1,222 @@
+:root {
+  --font-display: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  /* Common */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Light Theme (Default OS Light or [data-theme="light"]) */
+  --page-gradient: linear-gradient(
+    180deg,
+    #16281e 0%,
+    #1d3226 15%,
+    #242c20 28%,
+    #2c2017 40%,
+    #27211b 58%,
+    #184a5a 72%,
+    #2c697b 85%,
+    #b9dce5 96%,
+    #cfe8ee 100%
+  );
+
+  --flow-gradient: linear-gradient(
+    180deg,
+    #7fb069 0%,
+    #a3ab4e 25%,
+    #c8873f 50%,
+    #69a28c 75%,
+    #3aa6b9 100%
+  );
+
+  /* Biome Forest */
+  --forest-bg: #16281e;
+  --forest-text: #eaf1ea;
+  --forest-muted: #9db3a4;
+  --forest-accent: #7fb069;
+  --forest-border: rgba(127, 176, 105, 0.25);
+  --forest-surface: rgba(22, 40, 30, 0.65);
+  --forest-surface-hover: rgba(28, 52, 38, 0.85);
+
+  /* Biome Earth */
+  --earth-bg: #2c2017;
+  --earth-text: #f3eadf;
+  --earth-muted: #bba891;
+  --earth-accent: #c8873f;
+  --earth-border: rgba(200, 135, 63, 0.25);
+  --earth-surface: rgba(44, 32, 23, 0.65);
+  --earth-surface-hover: rgba(56, 42, 30, 0.85);
+
+  /* Biome Water */
+  --water-bg: #184a5a;
+  --water-text: #e9f6fa;
+  --water-text-light: #123038;
+  --water-muted: #9dbec7;
+  --water-muted-light: #2d5863;
+  --water-accent: #3aa6b9;
+  --water-accent-light: #0d7b8f;
+  --water-border: rgba(58, 166, 185, 0.28);
+  --water-surface: rgba(24, 74, 90, 0.65);
+  --water-surface-hover: rgba(30, 92, 112, 0.85);
+
+  /* Focus outline */
+  --focus-ring: 2px solid #7fb069;
+}
+
+/* Dark Theme values (applied via data-theme="dark" or media query when no preference set) */
+html[data-theme='dark'] {
+  --page-gradient: linear-gradient(
+    180deg,
+    #0c140f 0%,
+    #0f1913 15%,
+    #121610 28%,
+    #15100b 42%,
+    #130f0a 60%,
+    #0b1e25 78%,
+    #09171c 100%
+  );
+
+  --flow-gradient: linear-gradient(
+    180deg,
+    #8fbf79 0%,
+    #b2b55b 25%,
+    #d8954a 50%,
+    #7bb39d 75%,
+    #49b6c9 100%
+  );
+
+  /* Forest */
+  --forest-bg: #0c140f;
+  --forest-text: #dce7dd;
+  --forest-muted: #7e9384;
+  --forest-accent: #8fbf79;
+  --forest-border: rgba(143, 191, 121, 0.22);
+  --forest-surface: rgba(12, 20, 15, 0.7);
+  --forest-surface-hover: rgba(18, 30, 22, 0.85);
+
+  /* Earth */
+  --earth-bg: #15100b;
+  --earth-text: #ece1d4;
+  --earth-muted: #a08d77;
+  --earth-accent: #d8954a;
+  --earth-border: rgba(216, 149, 74, 0.22);
+  --earth-surface: rgba(21, 16, 11, 0.7);
+  --earth-surface-hover: rgba(32, 24, 17, 0.85);
+
+  /* Water */
+  --water-bg: #0b1e25;
+  --water-text: #dceaee;
+  --water-text-light: #dceaee;
+  --water-muted: #7fa0a9;
+  --water-muted-light: #7fa0a9;
+  --water-accent: #49b6c9;
+  --water-accent-light: #49b6c9;
+  --water-border: rgba(73, 182, 201, 0.24);
+  --water-surface: rgba(11, 30, 37, 0.7);
+  --water-surface-hover: rgba(16, 42, 51, 0.85);
+
+  --focus-ring: 2px solid #8fbf79;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme='light']) {
+    --page-gradient: linear-gradient(
+      180deg,
+      #0c140f 0%,
+      #0f1913 15%,
+      #121610 28%,
+      #15100b 42%,
+      #130f0a 60%,
+      #0b1e25 78%,
+      #09171c 100%
+    );
+
+    --flow-gradient: linear-gradient(
+      180deg,
+      #8fbf79 0%,
+      #b2b55b 25%,
+      #d8954a 50%,
+      #7bb39d 75%,
+      #49b6c9 100%
+    );
+
+    --forest-bg: #0c140f;
+    --forest-text: #dce7dd;
+    --forest-muted: #7e9384;
+    --forest-accent: #8fbf79;
+    --forest-border: rgba(143, 191, 121, 0.22);
+    --forest-surface: rgba(12, 20, 15, 0.7);
+    --forest-surface-hover: rgba(18, 30, 22, 0.85);
+
+    --earth-bg: #15100b;
+    --earth-text: #ece1d4;
+    --earth-muted: #a08d77;
+    --earth-accent: #d8954a;
+    --earth-border: rgba(216, 149, 74, 0.22);
+    --earth-surface: rgba(21, 16, 11, 0.7);
+    --earth-surface-hover: rgba(32, 24, 17, 0.85);
+
+    --water-bg: #0b1e25;
+    --water-text: #dceaee;
+    --water-text-light: #dceaee;
+    --water-muted: #7fa0a9;
+    --water-muted-light: #7fa0a9;
+    --water-accent: #49b6c9;
+    --water-accent-light: #49b6c9;
+    --water-border: rgba(73, 182, 201, 0.24);
+    --water-surface: rgba(11, 30, 37, 0.7);
+    --water-surface-hover: rgba(16, 42, 51, 0.85);
+
+    --focus-ring: 2px solid #8fbf79;
+  }
+}
+
+/* Biome contextual mappings */
+[data-biome='forest'] {
+  --biome-bg: var(--forest-bg);
+  --biome-text: var(--forest-text);
+  --biome-muted: var(--forest-muted);
+  --biome-accent: var(--forest-accent);
+  --biome-border: var(--forest-border);
+  --biome-surface: var(--forest-surface);
+  --biome-surface-hover: var(--forest-surface-hover);
+  --focus-ring: 2px solid var(--forest-accent);
+}
+
+[data-biome='earth'] {
+  --biome-bg: var(--earth-bg);
+  --biome-text: var(--earth-text);
+  --biome-muted: var(--earth-muted);
+  --biome-accent: var(--earth-accent);
+  --biome-border: var(--earth-border);
+  --biome-surface: var(--earth-surface);
+  --biome-surface-hover: var(--earth-surface-hover);
+  --focus-ring: 2px solid var(--earth-accent);
+}
+
+[data-biome='water'] {
+  --biome-bg: var(--water-bg);
+  --biome-text: var(--water-text);
+  --biome-muted: var(--water-muted);
+  --biome-accent: var(--water-accent);
+  --biome-border: var(--water-border);
+  --biome-surface: var(--water-surface);
+  --biome-surface-hover: var(--water-surface-hover);
+  --focus-ring: 2px solid var(--water-accent);
+}
+
+/* When in light mode, contact / bottom of water zone lightens, text flips to ink */
+html:not([data-theme='dark']) [data-biome='water'].water-light-zone {
+  --biome-text: var(--water-text-light);
+  --biome-muted: var(--water-muted-light);
+  --biome-accent: var(--water-accent-light);
+  --biome-border: rgba(13, 123, 143, 0.25);
+  --biome-surface: rgba(255, 255, 255, 0.6);
+  --biome-surface-hover: rgba(255, 255, 255, 0.85);
+}

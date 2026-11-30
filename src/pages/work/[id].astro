@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseStudyView from '../../components/CaseStudyView.astro';
+import { getProjects } from '../../lib/content';
+import type { Project } from '../../lib/types';
+
+export function getStaticPaths() {
+  const projects = getProjects();
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const locale = 'en';
+const title = project.title.en;
+const description = project.summary.en;
+---
+
+<BaseLayout
+  locale={locale}
+  title={title}
+  description={description}
+  currentPath={`/work/${project.id}`}
+>
+  <CaseStudyView project={project} locale={locale} />
+</BaseLayout>

@@ -1,0 +1,58 @@
+---
+// Continuous Flow Line (Cohesion Rule #2: roots -> stream -> river)
+---
+
+<div class="flow-line-track" aria-hidden="true">
+  <svg class="flow-svg" viewBox="0 0 24 1000" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="flow-stroke-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#7FB069" />
+        <stop offset="25%" stop-color="#A3AB4E" />
+        <stop offset="50%" stop-color="#C8873F" />
+        <stop offset="75%" stop-color="#4AA8A0" />
+        <stop offset="100%" stop-color="#3AA6B9" />
+      </linearGradient>
+    </defs>
+    <!-- Background track -->
+    <path
+      class="flow-path-bg"
+      d="M 12 0 Q 6 250 18 500 T 12 1000"
+      vector-effect="non-scaling-stroke"
+    />
+    <!-- Progressively filled active thread -->
+    <path
+      id="flow-path-progress"
+      class="flow-path-active"
+      d="M 12 0 Q 6 250 18 500 T 12 1000"
+      vector-effect="non-scaling-stroke"
+    />
+  </svg>
+</div>
+
+<script>
+  function setupFlowLine() {
+    const path = document.getElementById('flow-path-progress') as SVGPathElement | null;
+    if (!path) return;
+
+    const pathLength = path.getTotalLength ? path.getTotalLength() : 1000;
+    path.style.strokeDasharray = `${pathLength}`;
+    path.style.strokeDashoffset = `${pathLength}`;
+
+    const updateProgress = () => {
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollHeight <= 0) return;
+      const progress = Math.min(Math.max(window.scrollY / scrollHeight, 0), 1);
+      path.style.strokeDashoffset = `${pathLength * (1 - progress)}`;
+    };
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupFlowLine);
+  } else {
+    setupFlowLine();
+  }
+</script>

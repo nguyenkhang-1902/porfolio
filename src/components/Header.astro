@@ -1,0 +1,110 @@
+---
+import type { Locale, Profile } from '../lib/types';
+import { getUiStrings, getProfile } from '../lib/content';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+}
+
+const { locale, currentPath } = Astro.props;
+const ui = getUiStrings(locale);
+const profile: Profile = getProfile();
+
+// Calculate alternate language path
+let alternatePath = '/';
+if (locale === 'en') {
+  alternatePath = currentPath === '/' ? '/vi/' : `/vi${currentPath}`;
+} else {
+  // Locale is 'vi'
+  alternatePath = currentPath.replace(/^\/vi(\/|$)/, '$1') || '/';
+}
+if (!alternatePath.startsWith('/')) {
+  alternatePath = '/' + alternatePath;
+}
+
+// Nav link targets (hash anchors or absolute paths)
+const isHome = currentPath === '/' || currentPath === '/vi' || currentPath === '/vi/';
+const prefix = locale === 'en' ? '' : '/vi';
+const workHref = isHome ? '#work' : `${prefix}/#work`;
+const demoHref = isHome ? '#demo' : `${prefix}/#demo`;
+const contactHref = isHome ? '#contact' : `${prefix}/#contact`;
+const cvHref = profile.cv[locale] || profile.cv.en;
+const homeHref = locale === 'en' ? '/' : '/vi/';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href={homeHref} class="site-logo">
+      <span>{profile.name}</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Main Navigation">
+      <a href={workHref} class="nav-link">{ui['nav.work']}</a>
+      <a href={demoHref} class="nav-link">{ui['nav.demo']}</a>
+      <a href={contactHref} class="nav-link">{ui['nav.contact']}</a>
+      <a href={cvHref} class="nav-link" target="_blank" rel="noopener noreferrer">{ui['nav.cv']}</a>
+    </nav>
+
+    <div class="header-controls">
+      <!-- Language switch -->
+      <a
+        href={alternatePath}
+        class="lang-btn"
+        aria-label={ui['lang.switchLabel']}
+        title={ui['lang.switchLabel']}
+      >
+        <span aria-hidden="true">🌐</span>
+        <span>{ui['lang.switch']}</span>
+      </a>
+
+      <!-- Theme toggle -->
+      <button
+        type="button"
+        id="theme-toggle-btn"
+        class="theme-btn"
+        aria-label="Toggle theme"
+        title="Toggle dark/light theme"
+      >
+        <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  function setupThemeToggle() {
+    const btn = document.getElementById('theme-toggle-btn');
+    const icon = document.getElementById('theme-toggle-icon');
+    if (!btn || !icon) return;
+
+    const getPreferredTheme = () => {
+      const stored = localStorage.getItem('theme');
+      if (stored) return stored;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    };
+
+    const updateIcon = (theme: string) => {
+      icon.textContent = theme === 'dark' ? '☀️' : '🌙';
+      btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+
+    const applyTheme = (theme: string) => {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      updateIcon(theme);
+    };
+
+    const currentTheme = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
+    updateIcon(currentTheme);
+
+    btn.addEventListener('click', () => {
+      const activeTheme = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
+      const nextTheme = activeTheme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+    });
+  }
+
+  setupThemeToggle();
+  document.addEventListener('astro:after-swap', setupThemeToggle);
+</script>

@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  getProfile,
+  getAbout,
+  getProjects,
+  getExperience,
+  getSkills,
+  getMoreProjects,
+  getSections,
+  getUiStrings,
+} from '../../lib/content';
+import { CitationManager } from '../../lib/citations';
+import HeroSection from '../../components/sections/HeroSection.astro';
+import AboutSection from '../../components/sections/AboutSection.astro';
+import WorkSection from '../../components/sections/WorkSection.astro';
+import ExperienceSection from '../../components/sections/ExperienceSection.astro';
+import SkillsSection from '../../components/sections/SkillsSection.astro';
+import MoreSection from '../../components/sections/MoreSection.astro';
+import DemoSection from '../../components/sections/DemoSection.astro';
+import ContactSection from '../../components/sections/ContactSection.astro';
+import References from '../../components/References.astro';
+
+const locale = 'vi';
+const profile = getProfile();
+const about = getAbout();
+const projects = getProjects();
+const experience = getExperience();
+const skills = getSkills();
+const moreProjects = getMoreProjects();
+const sectionsData = getSections();
+const ui = getUiStrings(locale);
+
+const citationManager = new CitationManager();
+---
+
+<BaseLayout locale={locale} currentPath="/vi/">
+  <!-- 1. Hero (Forest) -->
+  <HeroSection
+    profile={profile}
+    locale={locale}
+    citationManager={citationManager}
+  />
+
+  <!-- 2. About (Forest) -->
+  <AboutSection
+    about={about}
+    title={sectionsData.sections.about.title[locale]}
+    locale={locale}
+    citationManager={citationManager}
+  />
+
+  <!-- 3. Work (Earth) -->
+  <WorkSection
+    projects={projects}
+    title={sectionsData.sections.work.title[locale]}
+    locale={locale}
+    citationManager={citationManager}
+  />
+
+  <!-- 4. Experience (Earth) -->
+  <ExperienceSection
+    experience={experience}
+    title={sectionsData.sections.experience.title[locale]}
+    locale={locale}
+    citationManager={citationManager}
+  />
+
+  <!-- 5. Skills (Earth) -->
+  <SkillsSection
+    skills={skills}
+    title={sectionsData.sections.skills.title[locale]}
+    locale={locale}
+  />
+
+  <!-- 6. More projects (Earth) -->
+  <MoreSection
+    projects={moreProjects}
+    title={sectionsData.sections.more.title[locale]}
+    locale={locale}
+  />
+
+  <!-- 7. Demo (Water) -->
+  <DemoSection
+    title={sectionsData.sections.demo.title[locale]}
+    locale={locale}
+  />
+
+  <!-- 8. Contact (Water) -->
+  <ContactSection
+    profile={profile}
+    title={sectionsData.sections.contact.title[locale]}
+    locale={locale}
+  />
+
+  <!-- Page References list -->
+  <div class="container" style="padding-bottom: 4rem;">
+    <References
+      citations={citationManager.getCitations()}
+      locale={locale}
+      heading={ui['refs.heading']}
+      viewSourceText={ui['refs.viewSource']}
+    />
+  </div>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import type { Locale } from '../lib/types';
+import type { PageCitation } from '../lib/citations';
+
+interface Props {
+  citations: PageCitation[];
+  locale: Locale;
+  heading?: string;
+  viewSourceText?: string;
+}
+
+const {
+  citations,
+  locale,
+  heading = 'References',
+  viewSourceText = 'View source',
+} = Astro.props;
+
+if (!citations || citations.length === 0) {
+  // Don't render anything if there are no citations on the page
+  return;
+}
+---
+
+<section class="references-section" aria-labelledby="references-title">
+  <h2 id="references-title" class="references-title">{heading}</h2>
+  <ol class="references-list">
+    {citations.map((c) => {
+      const label = c.source.label[locale] || c.source.label.en;
+      return (
+        <li class="reference-item" id={`ref-${c.number}`}>
+          <span class="ref-num">[{c.number}]</span>
+          <span class="ref-label">
+            <span class={`cite-badge ${c.source.kind}`} style="margin-right: 0.5rem;">
+              {c.source.kind}
+            </span>
+            {label}
+          </span>
+          <a
+            href={c.source.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ref-link"
+          >
+            {viewSourceText} <span aria-hidden="true">&rarr;</span>
+          </a>
+        </li>
+      );
+    })}
+  </ol>
+</section>

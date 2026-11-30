@@ -1,0 +1,57 @@
+---
+import type { Locale } from '../../lib/types';
+import { getReplayTraces, getUiStrings } from '../../lib/content';
+import ReplayPlayer from '../ReplayPlayer.astro';
+
+interface Props {
+  title: string;
+  locale: Locale;
+}
+
+const { title, locale } = Astro.props;
+const ui = getUiStrings(locale);
+
+// In dev mode or when explicitly tested, include fixture.
+// In production builds, filter out fixture traces per spec.
+const isProd = import.meta.env.PROD;
+const traces = getReplayTraces(!isProd);
+---
+
+<section id="demo" class="biome-section seam-blend" data-biome="water">
+  <div class="container">
+    <div class="demo-header">
+      <h2>{title}</h2>
+      <p class="demo-intro">{ui['demo.intro']}</p>
+    </div>
+
+    {traces.length > 0 ? (
+      <ReplayPlayer traces={traces} locale={locale} />
+    ) : (
+      <div class="no-traces-banner card">
+        <p>
+          {locale === 'en'
+            ? 'Real replay traces will be published here when exported from the graph-rag-legal-qa pipeline.'
+            : 'Các lượt chạy thực tế sẽ được hiển thị ở đây khi được export từ pipeline graph-rag-legal-qa.'}
+        </p>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .demo-header {
+    margin-bottom: 2rem;
+  }
+  .demo-intro {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--biome-muted);
+    max-width: 48rem;
+  }
+  .no-traces-banner {
+    padding: 2.5rem;
+    text-align: center;
+    color: var(--biome-muted);
+    font-size: 1.05rem;
+  }
+</style>

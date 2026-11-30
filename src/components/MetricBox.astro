@@ -1,0 +1,102 @@
+---
+import type { Locale } from '../lib/types';
+import type { CitationManager } from '../lib/citations';
+import { getSources } from '../lib/content';
+import { renderCitationButton } from '../lib/citations';
+
+interface Props {
+  value: string;
+  label: string;
+  cite?: string | null;
+  locale: Locale;
+  citationManager?: CitationManager;
+  viewSourceText?: string;
+}
+
+const {
+  value,
+  label,
+  cite,
+  locale,
+  citationManager,
+  viewSourceText = 'View source',
+} = Astro.props;
+
+let citeHtml = '';
+if (cite && citationManager) {
+  const num = citationManager.register(cite);
+  if (num !== null) {
+    const src = getSources()[cite];
+    if (src) {
+      citeHtml = renderCitationButton(num, cite, src, locale, viewSourceText);
+    }
+  }
+}
+---
+
+<div class="metric-box card">
+  <div class="metric-header" style="display: flex; align-items: baseline; gap: 0.35rem;">
+    <span class="metric-val mono-num" data-countup-target={value}>
+      {value}
+    </span>
+    {citeHtml && <Fragment set:html={citeHtml} />}
+  </div>
+  <p class="metric-lbl">{label}</p>
+</div>
+
+<script>
+  function setupCountUp() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return; // Respect reduced motion
+    }
+
+    const elements = document.querySelectorAll<HTMLElement>('[data-countup-target]');
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          observer.unobserve(el);
+
+          const raw = el.dataset.countupTarget || '';
+          // Check if value has a floating point or integer number
+          const match = raw.match(/^([^\d]*)(\d+(?:\.\d+)?)(.*)$/);
+          if (!match) return; // Non-numeric like 24h -> <30s
+
+          const prefix = match[1];
+          const targetNum = parseFloat(match[2]);
+          const suffix = match[3];
+          const isFloat = match[2].includes('.');
+          const decimals = isFloat ? match[2].split('.')[1].length : 0;
+
+          const duration = 1200; // ms
+          const start = performance.now();
+
+          const step = (now: number) => {
+            const elapsed = Math.min((now - start) / duration, 1);
+            // Ease out quad
+            const ease = 1 - Math.pow(1 - elapsed, 3);
+            const current = (targetNum * ease).toFixed(decimals);
+            el.textContent = `${prefix}${current}${suffix}`;
+
+            if (elapsed < 1) {
+              requestAnimationFrame(step);
+            } else {
+              el.textContent = raw;
+            }
+          };
+
+          requestAnimationFrame(step);
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+  }
+
+  setupCountUp();
+  document.addEventListener('astro:after-swap', setupCountUp);
+</script>

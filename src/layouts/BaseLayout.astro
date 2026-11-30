@@ -1,0 +1,91 @@
+---
+import type { Locale } from '../lib/types';
+import { getUiStrings } from '../lib/content';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FlowLine from '../components/FlowLine.astro';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  currentPath?: string;
+}
+
+const {
+  locale,
+  title,
+  description,
+  ogImage = '/og.png',
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+
+const ui = getUiStrings(locale);
+const pageTitle = title ? `${title} — ${ui['site.title']}` : ui['site.title'];
+const pageDescription = description || ui['site.description'];
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://nguyenkhang.pages.dev');
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Meta -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site || canonicalUrl)} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <!-- Theme initialization (prevents FOUC) -->
+    <script is:inline>
+      (function () {
+        try {
+          const stored = localStorage.getItem('theme');
+          if (stored === 'dark' || stored === 'light') {
+            document.documentElement.setAttribute('data-theme', stored);
+          } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-to-content">{ui['skip']}</a>
+
+    <FlowLine />
+
+    <Header locale={locale} currentPath={currentPath} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <Footer locale={locale} />
+
+    <!-- Popover keyboard support -->
+    <script is:inline>
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          const openPopovers = document.querySelectorAll('[popover]:popover-open');
+          openPopovers.forEach(function (p) {
+            if (typeof p.hidePopover === 'function') {
+              p.hidePopover();
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

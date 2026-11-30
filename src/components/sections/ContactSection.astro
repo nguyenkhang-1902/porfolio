@@ -1,0 +1,130 @@
+---
+import type { Locale, Profile } from '../../lib/types';
+import { getUiStrings } from '../../lib/content';
+
+interface Props {
+  profile: Profile;
+  title: string;
+  locale: Locale;
+}
+
+const { profile, title, locale } = Astro.props;
+const ui = getUiStrings(locale);
+const cvHref = profile.cv[locale] || profile.cv.en;
+---
+
+<section id="contact" class="biome-section water-light-zone" data-biome="water">
+  <div class="container contact-container">
+    <h2>{title}</h2>
+
+    <p class="contact-lead">{ui['contact.lead']}</p>
+    <p class="contact-sub">{profile.location[locale]}</p>
+
+    <div class="contact-links">
+      {profile.links.github && (
+        <a
+          href={profile.links.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-chip card"
+        >
+          <span class="chip-icon" aria-hidden="true">&bull;</span>
+          <span>GitHub</span>
+          <span class="chip-arrow" aria-hidden="true">&nearr;</span>
+        </a>
+      )}
+
+      {profile.links.linkedin && (
+        <a
+          href={profile.links.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-chip card"
+        >
+          <span class="chip-icon" aria-hidden="true">&bull;</span>
+          <span>LinkedIn</span>
+          <span class="chip-arrow" aria-hidden="true">&nearr;</span>
+        </a>
+      )}
+
+      {profile.links.email && (
+        <a
+          href={`mailto:${profile.links.email}`}
+          class="contact-chip card"
+        >
+          <span class="chip-icon" aria-hidden="true">&bull;</span>
+          <span>Email: {profile.links.email}</span>
+          <span class="chip-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      )}
+
+      <a
+        href={cvHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="contact-chip card cv-chip"
+      >
+        <span class="chip-icon" aria-hidden="true">&darr;</span>
+        <span>{ui['hero.ctaCv']}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-container {
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+  }
+  .contact-lead {
+    font-size: 1.35rem;
+    font-weight: 500;
+    margin-bottom: 0.35rem;
+    color: var(--biome-text);
+  }
+  .contact-sub {
+    font-size: 1rem;
+    color: var(--biome-muted);
+    margin-bottom: 2rem;
+  }
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .contact-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1.4rem;
+    color: var(--biome-text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+  }
+  .cv-chip {
+    background: var(--biome-accent);
+    color: #0c140f !important;
+    border-color: transparent;
+  }
+  .cv-chip:hover {
+    filter: brightness(1.1);
+  }
+  .chip-icon {
+    color: var(--biome-accent);
+    font-weight: bold;
+  }
+  .cv-chip .chip-icon {
+    color: #0c140f;
+  }
+  .chip-arrow {
+    font-size: 0.85em;
+    opacity: 0.7;
+    transition: transform var(--transition-fast);
+  }
+  .contact-chip:hover .chip-arrow {
+    transform: translate(2px, -2px);
+    opacity: 1;
+  }
+</style>

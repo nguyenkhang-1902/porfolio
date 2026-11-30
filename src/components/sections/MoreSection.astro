@@ -1,0 +1,88 @@
+---
+import type { Locale, MoreProject } from '../../lib/types';
+
+interface Props {
+  projects: MoreProject[];
+  title: string;
+  locale: Locale;
+}
+
+const { projects, title, locale } = Astro.props;
+---
+
+<section id="more" class="biome-section" data-biome="earth">
+  <div class="container">
+    <h2>{title}</h2>
+
+    <div class="more-projects-grid">
+      {projects.map((p) => {
+        const desc = p.description[locale] || p.description.en;
+        return (
+          <article class="more-project-card card">
+            <header class="more-card-header">
+              <h3 class="more-project-name">
+                <a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="more-project-link"
+                >
+                  {p.name}
+                  <span class="external-icon" aria-hidden="true">&nearr;</span>
+                </a>
+              </h3>
+              <span class="more-project-stack">{p.stack}</span>
+            </header>
+            <p class="more-project-desc">{desc}</p>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .more-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.75rem;
+  }
+  .more-project-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.75rem;
+  }
+  .more-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .more-project-name {
+    font-size: 1.15rem;
+  }
+  .more-project-link {
+    color: var(--biome-text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: color var(--transition-fast);
+  }
+  .more-project-link:hover {
+    color: var(--biome-accent);
+  }
+  .external-icon {
+    font-size: 0.9em;
+  }
+  .more-project-stack {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--biome-accent);
+  }
+  .more-project-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--biome-muted);
+  }
+</style>

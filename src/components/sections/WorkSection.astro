@@ -1,0 +1,153 @@
+---
+import type { Locale, Project } from '../../lib/types';
+import type { CitationManager } from '../../lib/citations';
+import { getSources, getUiStrings } from '../../lib/content';
+import { renderCitationButton } from '../../lib/citations';
+
+interface Props {
+  projects: Project[];
+  title: string;
+  locale: Locale;
+  citationManager: CitationManager;
+}
+
+const { projects, title, locale, citationManager } = Astro.props;
+const ui = getUiStrings(locale);
+const basePath = locale === 'en' ? '/work' : '/vi/work';
+---
+
+<section id="work" class="biome-section seam-blend" data-biome="earth">
+  <div class="container">
+    <h2>{title}</h2>
+
+    <div class="work-cards-grid">
+      {projects.map((p) => {
+        const projectTitle = p.title[locale] || p.title.en;
+        const projectSummary = p.summary[locale] || p.summary.en;
+        const metricLabel = p.metric.label[locale] || p.metric.label.en;
+        const href = `${basePath}/${p.id}`;
+
+        let metricCiteHtml = '';
+        if (p.metric.cite) {
+          const num = citationManager.register(p.metric.cite);
+          if (num !== null) {
+            const src = getSources()[p.metric.cite];
+            if (src) {
+              metricCiteHtml = renderCitationButton(num, p.metric.cite, src, locale, ui['refs.viewSource']);
+            }
+          }
+        }
+
+        return (
+          <article class="project-card card">
+            <div class="card-content">
+              <div class="project-header">
+                <h3 class="project-title">
+                  <a href={href} class="project-link">
+                    {projectTitle}
+                    <span class="arrow-icon" aria-hidden="true">&rarr;</span>
+                  </a>
+                </h3>
+                <p class="project-summary">{projectSummary}</p>
+              </div>
+
+              <div class="project-metric-banner">
+                <span class="project-metric-val mono-num">{p.metric.value}</span>
+                <span class="project-metric-lbl">
+                  {metricLabel}
+                  {metricCiteHtml && <Fragment set:html={metricCiteHtml} />}
+                </span>
+              </div>
+
+              <div class="project-stack">
+                {p.stack.map((item) => (
+                  <span class="stack-badge">{item}</span>
+                ))}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .work-cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .project-card {
+    position: relative;
+    padding: 2.25rem;
+  }
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .project-title {
+    margin-bottom: 0.75rem;
+  }
+  .project-link {
+    color: var(--biome-text);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color var(--transition-fast);
+  }
+  .project-link:hover {
+    color: var(--biome-accent);
+  }
+  .arrow-icon {
+    display: inline-block;
+    transition: transform var(--transition-fast);
+  }
+  .project-link:hover .arrow-icon {
+    transform: translateX(4px);
+  }
+  .project-summary {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--biome-muted);
+    max-width: 52rem;
+  }
+  .project-metric-banner {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    padding: 0.85rem 1.25rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-left: 3px solid var(--biome-accent);
+    border-radius: var(--radius-sm);
+  }
+  .project-metric-val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--biome-accent);
+  }
+  .project-metric-lbl {
+    font-size: 0.9375rem;
+    color: var(--biome-text);
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .stack-badge {
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    padding: 0.2rem 0.6rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--biome-border);
+    border-radius: var(--radius-full);
+    color: var(--biome-muted);
+  }
+</style>

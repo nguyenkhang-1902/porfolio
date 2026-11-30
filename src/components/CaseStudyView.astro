@@ -1,0 +1,320 @@
+---
+import type { Locale, Project } from '../lib/types';
+import { getUiStrings, getSources } from '../lib/content';
+import { CitationManager, renderBodyLines, renderCitationButton } from '../lib/citations';
+import MetricChart from './MetricChart.astro';
+import References from './References.astro';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const ui = getUiStrings(locale);
+const citationManager = new CitationManager();
+
+const title = project.title[locale] || project.title.en;
+const summary = project.summary[locale] || project.summary.en;
+const pipelineStages = project.pipeline[locale] || project.pipeline.en || [];
+const backHref = locale === 'en' ? '/#work' : '/vi/#work';
+
+// Metric citation
+let metricCiteHtml = '';
+if (project.metric.cite) {
+  const num = citationManager.register(project.metric.cite);
+  if (num !== null) {
+    const src = getSources()[project.metric.cite];
+    if (src) {
+      metricCiteHtml = renderCitationButton(num, project.metric.cite, src, locale, ui['refs.viewSource']);
+    }
+  }
+}
+---
+
+<article class="case-study-page biome-section" data-biome="earth">
+  <div class="container">
+    <!-- Back to all work -->
+    <nav class="case-back-nav">
+      <a href={backHref} class="case-back-link">
+        <span aria-hidden="true">&larr;</span> {ui['case.back']}
+      </a>
+    </nav>
+
+    <!-- Case Study Header -->
+    <header class="case-header">
+      <h1 class="case-title">{title}</h1>
+      <p class="case-summary">{summary}</p>
+
+      <div class="case-meta-row">
+        {project.repo && (
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="case-repo-btn"
+          >
+            <span aria-hidden="true">&#128187;</span>
+            <span>{ui['case.repo']}</span>
+            <span class="external-icon" aria-hidden="true">&nearr;</span>
+          </a>
+        )}
+
+        <div class="case-stack-wrap">
+          <span class="stack-label">{ui['case.stack']}:</span>
+          <div class="stack-tags">
+            {project.stack.map((item) => (
+              <span class="stack-badge">{item}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Highlight Metric Card -->
+    <div class="case-metric-card card">
+      <div class="case-metric-header">
+        <span class="metric-val mono-num">{project.metric.value}</span>
+        {metricCiteHtml && <Fragment set:html={metricCiteHtml} />}
+      </div>
+      <p class="metric-lbl">
+        {project.metric.label[locale] || project.metric.label.en}
+      </p>
+    </div>
+
+    <!-- Pipeline visualization: A -> B -> C -->
+    {pipelineStages.length > 0 && (
+      <div class="pipeline-card card">
+        <h3 class="pipeline-title">{ui['case.pipeline']}</h3>
+        <div class="pipeline-track" role="list">
+          {pipelineStages.map((stage, idx) => (
+            <div class="pipeline-stage-item" role="listitem">
+              <span class="stage-num mono-num">{idx + 1}</span>
+              <span class="stage-text">{stage}</span>
+              {idx < pipelineStages.length - 1 && (
+                <span class="stage-arrow" aria-hidden="true">&rarr;</span>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <!-- Optional Metric Chart -->
+    {project.chart && (
+      <MetricChart
+        chart={project.chart}
+        locale={locale}
+        citationManager={citationManager}
+        viewSourceText={ui['refs.viewSource']}
+      />
+    )}
+
+    <!-- Body Sections: Problem / Approach / Results / Limits -->
+    <div class="case-sections-list">
+      {project.sections.map((sec) => {
+        const secHeading = sec.heading[locale] || sec.heading.en;
+        const secLines = sec.body[locale] || sec.body.en || [];
+        const renderedBody = renderBodyLines(secLines, locale, citationManager, ui['refs.viewSource']);
+
+        return (
+          <section class="case-sub-section">
+            <h2 class="case-sub-heading">{secHeading}</h2>
+            <div class="case-sub-body" set:html={renderedBody} />
+          </section>
+        );
+      })}
+    </div>
+
+    <!-- References for this case study -->
+    <References
+      citations={citationManager.getCitations()}
+      locale={locale}
+      heading={ui['refs.heading']}
+      viewSourceText={ui['refs.viewSource']}
+    />
+  </div>
+</article>
+
+<style>
+  .case-study-page {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+  .case-back-nav {
+    margin-bottom: 2rem;
+  }
+  .case-back-link {
+    color: var(--biome-accent);
+    text-decoration: none;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: opacity var(--transition-fast);
+  }
+  .case-back-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+  }
+  .case-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .case-title {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    color: var(--biome-text);
+  }
+  .case-summary {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: var(--biome-muted);
+    max-width: 52rem;
+  }
+  .case-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .case-repo-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--biome-accent);
+    color: #0c140f;
+    padding: 0.55rem 1.15rem;
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: filter var(--transition-fast);
+  }
+  .case-repo-btn:hover {
+    filter: brightness(1.1);
+  }
+  .external-icon {
+    font-size: 0.85em;
+  }
+  .case-stack-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .stack-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--biome-muted);
+    letter-spacing: 0.05em;
+  }
+  .stack-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .stack-badge {
+    font-size: 0.75rem;
+    font-family: var(--font-mono);
+    padding: 0.2rem 0.55rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--biome-border);
+    border-radius: var(--radius-full);
+    color: var(--biome-text);
+  }
+
+  /* Metric Card */
+  .case-metric-card {
+    margin-bottom: 2rem;
+    padding: 1.75rem 2rem;
+    border-left: 4px solid var(--biome-accent);
+  }
+  .case-metric-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+  }
+
+  /* Pipeline Track */
+  .pipeline-card {
+    margin-bottom: 2.5rem;
+    padding: 1.75rem;
+  }
+  .pipeline-title {
+    font-size: 1.1rem;
+    color: var(--biome-accent);
+    margin-bottom: 1.25rem;
+  }
+  .pipeline-track {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .pipeline-stage-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--biome-border);
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+  }
+  .stage-num {
+    font-weight: 700;
+    color: var(--biome-accent);
+    font-size: 0.8125rem;
+  }
+  .stage-text {
+    color: var(--biome-text);
+    font-weight: 500;
+  }
+  .stage-arrow {
+    color: var(--biome-accent);
+    font-weight: 600;
+    margin-left: 0.25rem;
+  }
+
+  /* Sections */
+  .case-sections-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+    margin-block: 2.5rem;
+  }
+  .case-sub-section {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--biome-border);
+  }
+  .case-sub-heading {
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+    color: var(--biome-text);
+  }
+  .case-sub-body {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--biome-text);
+    max-width: 52rem;
+  }
+  .case-sub-body :global(p) {
+    margin-bottom: 1.25rem;
+  }
+  .case-sub-body :global(ul) {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .case-sub-body :global(li) {
+    line-height: 1.65;
+  }
+</style>

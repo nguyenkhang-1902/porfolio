@@ -1,0 +1,133 @@
+---
+import type { Locale, ProjectChart } from '../lib/types';
+import type { CitationManager } from '../lib/citations';
+import { getSources } from '../lib/content';
+import { renderCitationButton } from '../lib/citations';
+
+interface Props {
+  chart: ProjectChart;
+  locale: Locale;
+  citationManager?: CitationManager;
+  viewSourceText?: string;
+}
+
+const {
+  chart,
+  locale,
+  citationManager,
+  viewSourceText = 'View source',
+} = Astro.props;
+
+const title = chart.title[locale] || chart.title.en;
+let citeHtml = '';
+if (chart.cite && citationManager) {
+  const num = citationManager.register(chart.cite);
+  if (num !== null) {
+    const src = getSources()[chart.cite];
+    if (src) {
+      citeHtml = renderCitationButton(num, chart.cite, src, locale, viewSourceText);
+    }
+  }
+}
+---
+
+<div class="metric-chart-card card" role="region" aria-label={title}>
+  <div class="chart-header">
+    <h4 class="chart-title">{title}</h4>
+    {citeHtml && <Fragment set:html={citeHtml} />}
+  </div>
+
+  <div class="chart-bars">
+    {chart.bars.map((bar) => {
+      const label = bar.label[locale] || bar.label.en;
+      const widthPct = Math.min(Math.max(bar.value, 0), 100);
+      return (
+        <div class="chart-row">
+          <div class="chart-row-label">{label}</div>
+          <div class="chart-row-bar-wrap">
+            <div
+              class="chart-row-bar-fill"
+              style={`width: ${widthPct}%;`}
+              role="progressbar"
+              aria-valuenow={bar.value}
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-label={`${label}: ${bar.value}${chart.unit}`}
+            />
+          </div>
+          <div class="chart-row-val mono-num">
+            {bar.value}{chart.unit}
+          </div>
+        </div>
+      );
+    })}
+  </div>
+</div>
+
+<style>
+  .metric-chart-card {
+    margin-block: 1.75rem;
+  }
+  .chart-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .chart-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--biome-text);
+  }
+  .chart-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+  .chart-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 65px;
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .chart-row-label {
+    font-size: 0.875rem;
+    color: var(--biome-text);
+    font-weight: 500;
+  }
+  .chart-row-bar-wrap {
+    height: 12px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+  .chart-row-bar-fill {
+    height: 100%;
+    background: var(--biome-accent);
+    border-radius: var(--radius-full);
+    transition: width 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .chart-row-val {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--biome-accent);
+    text-align: right;
+  }
+
+  @media (max-width: 540px) {
+    .chart-row {
+      grid-template-columns: 1fr auto;
+      gap: 0.4rem;
+    }
+    .chart-row-label {
+      grid-column: 1;
+    }
+    .chart-row-val {
+      grid-column: 2;
+    }
+    .chart-row-bar-wrap {
+      grid-column: 1 / -1;
+      margin-top: 0.2rem;
+    }
+  }
+</style>
