@@ -1,0 +1,37 @@
+{
+  "roles": [
+    {
+      "company": "HR-services company",
+      "title": { "en": "Assistant to the CEO — AI & Internal Systems", "vi": "Trợ lý CEO — AI & Hệ thống nội bộ" },
+      "period": { "en": "Jul 2026 – present", "vi": "07/2026 – nay" },
+      "location": { "en": "Ho Chi Minh City", "vi": "TP. Hồ Chí Minh" },
+      "cite": "profile-readme",
+      "summary": {
+        "en": "Building and running internal web apps and data services for HR, payroll and operations teams. The projects are in early rollout, so there are no usage metrics yet.",
+        "vi": "Xây dựng và vận hành web app nội bộ và data service cho các team nhân sự, tiền lương, vận hành. Các dự án đang ở giai đoạn rollout đầu nên chưa có số liệu sử dụng."
+      },
+      "highlights": [
+        {
+          "en": "**Multi-domain web platform:** designed a cluster architecture (per-site brand, shared page registry, dynamic routing) and used it to launch about six branded SEO and lead-generation sites. [[c:profile-readme]]",
+          "vi": "**Nền tảng web đa domain:** thiết kế kiến trúc cluster (brand riêng mỗi site, page registry dùng chung, dynamic routing) và dùng nó để launch khoảng sáu site SEO / lead-generation. [[c:profile-readme]]"
+        },
+        {
+          "en": "**Deployment & infrastructure:** deployed a FastAPI/React platform to a self-managed Linux VPS with rootless Docker, self-hosted Postgres and Cloudflare Tunnel.",
+          "vi": "**Deployment & hạ tầng:** deploy nền tảng FastAPI/React lên Linux VPS tự quản với rootless Docker, Postgres self-hosted và Cloudflare Tunnel."
+        },
+        {
+          "en": "**Security for a data-sync service:** set the requirements for and reviewed encrypted secrets, masked national IDs, database-level deduplication and an audit log.",
+          "vi": "**Bảo mật cho data-sync service:** đặt yêu cầu và review mã hóa secret, che số định danh, deduplication ở tầng database và audit log."
+        },
+        {
+          "en": "**Authentication & integration:** integrated Google Workspace SSO and connected content apps to an internal work-desk app.",
+          "vi": "**Authentication & tích hợp:** tích hợp Google Workspace SSO và nối các content app với work-desk app nội bộ."
+        },
+        {
+          "en": "**Ways of working:** spec-first (specs, plans, task breakdowns), directing AI coding agents and reviewing every change before merge.",
+          "vi": "**Cách làm việc:** spec-first (spec, plan, task breakdown), điều phối AI coding agent và review mọi thay đổi trước khi merge."
+        }
+      ]
+    }
+  ]
+}

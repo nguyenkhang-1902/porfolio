@@ -1,0 +1,20 @@
+[
+  {
+    "name": "customer-360-pipeline",
+    "url": "https://github.com/nguyenkhang-1902/customer-360-pipeline",
+    "stack": "Spark · Python",
+    "description": {
+      "en": "Big-data ETL that merges scattered interaction logs (search, content) into a single customer view, focused on data cleaning and behaviour analysis.",
+      "vi": "ETL Big Data hợp nhất các luồng log tương tác rời rạc (log search, log content) thành góc nhìn khách hàng 360, tập trung vào data cleaning và phân tích hành vi."
+    }
+  },
+  {
+    "name": "Social-Insurance-Project",
+    "url": "https://github.com/nguyenkhang-1902/Social-Insurance-Project",
+    "stack": "Python · ETL",
+    "description": {
+      "en": "Automated ETL for HR social-insurance data with monthly report generation.",
+      "vi": "Tự động hóa ETL dữ liệu bảo hiểm nhân sự và xuất báo cáo hằng tháng."
+    }
+  }
+]

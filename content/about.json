@@ -1,0 +1,27 @@
+{
+  "bio": {
+    "en": "AI / RAG Engineer in Ho Chi Minh City. I build retrieval-augmented question-answering systems that stay grounded in their sources and run fully local on open models. Background in data engineering — real-time and batch pipelines with Kafka and Spark.",
+    "vi": "AI / RAG Engineer tại TP. Hồ Chí Minh. Tôi xây hệ thống hỏi–đáp RAG bám chặt nguồn tài liệu, chạy hoàn toàn local trên open model. Nền tảng data engineering — real-time và batch pipeline với Kafka, Spark."
+  },
+  "currentlyBuilding": {
+    "en": "Graph RAG for Vietnamese legal documents — answers that cite the exact article.",
+    "vi": "Graph RAG cho văn bản pháp luật Việt Nam — câu trả lời trích đúng Điều luật."
+  },
+  "metrics": [
+    {
+      "value": "97.7%",
+      "label": { "en": "Recall@4 on 793 real legal queries", "vi": "Recall@4 trên 793 câu hỏi pháp luật thật" },
+      "cite": "ragbot-recall4"
+    },
+    {
+      "value": "86.4%",
+      "label": { "en": "answer accuracy on a 110-question QA set", "vi": "accuracy trên bộ QA 110 câu" },
+      "cite": "graphrag-qa-accuracy"
+    },
+    {
+      "value": "100%",
+      "label": { "en": "local — no paid API", "vi": "local — không API trả phí" },
+      "cite": null
+    }
+  ]
+}

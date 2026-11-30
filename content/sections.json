@@ -1,0 +1,14 @@
+{
+  "_comment": "Section order defines the top-to-bottom scroll journey. biome drives the forest->earth->water palette (see DESIGN-BRIEF.md). Antigravity may tune order but must keep biomes monotonic: forest -> earth -> water.",
+  "order": ["hero", "about", "work", "experience", "skills", "more", "demo", "contact"],
+  "sections": {
+    "hero":       { "biome": "forest", "title": { "en": "", "vi": "" } },
+    "about":      { "biome": "forest", "title": { "en": "About", "vi": "Giới thiệu" } },
+    "work":       { "biome": "earth",  "title": { "en": "Selected work", "vi": "Dự án tiêu biểu" } },
+    "experience": { "biome": "earth",  "title": { "en": "Experience", "vi": "Kinh nghiệm" } },
+    "skills":     { "biome": "earth",  "title": { "en": "Skills, by evidence", "vi": "Kỹ năng, kèm bằng chứng" } },
+    "more":       { "biome": "earth",  "title": { "en": "More projects", "vi": "Dự án khác" } },
+    "demo":       { "biome": "water",  "title": { "en": "Ask the legal RAG", "vi": "Hỏi thử hệ Graph RAG pháp luật" } },
+    "contact":    { "biome": "water",  "title": { "en": "Contact", "vi": "Liên hệ" } }
+  }
+}

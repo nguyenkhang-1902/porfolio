@@ -1,0 +1,69 @@
+{
+  "id": "recruitment-cdc-pipeline",
+  "order": 3,
+  "title": {
+    "en": "Real-time recruitment CDC pipeline",
+    "vi": "CDC pipeline tuyển dụng real-time"
+  },
+  "summary": {
+    "en": "Change data capture from Cassandra through Kafka and Spark Structured Streaming into MySQL, replacing a daily batch so recruiters see funnel changes within seconds.",
+    "vi": "Change data capture từ Cassandra qua Kafka và Spark Structured Streaming vào MySQL, thay batch hằng ngày để recruiter thấy biến động funnel sau vài giây."
+  },
+  "repo": "https://github.com/nguyenkhang-1902/recruitment-cdc-pipeline",
+  "stack": ["Kafka", "Spark Structured Streaming", "Cassandra", "MySQL", "Airflow", "FastAPI", "Streamlit", "Docker"],
+  "pipeline": {
+    "en": ["Cassandra tracking table", "CDC → Kafka", "Spark Structured Streaming", "MySQL aggregates", "FastAPI + Streamlit dashboard"],
+    "vi": ["Bảng Cassandra tracking", "CDC → Kafka", "Spark Structured Streaming", "Aggregate vào MySQL", "Dashboard FastAPI + Streamlit"]
+  },
+  "metric": {
+    "value": "~10–20 s",
+    "label": { "en": "processing latency per event, replacing a daily batch", "vi": "latency xử lý mỗi event, thay cho batch hằng ngày" },
+    "cite": "cdc-latency"
+  },
+  "sections": [
+    {
+      "heading": { "en": "Problem", "vi": "Vấn đề" },
+      "body": {
+        "en": ["A daily ETL batch meant recruiters saw candidate behaviour a day late — too late to notice a job post with many views and no applications."],
+        "vi": ["ETL batch hằng ngày khiến recruiter thấy hành vi ứng viên trễ một ngày — quá muộn để phát hiện một tin tuyển dụng nhiều lượt xem mà không ai ứng tuyển."]
+      }
+    },
+    {
+      "heading": { "en": "Approach", "vi": "Cách làm" },
+      "body": {
+        "en": [
+          "- CDC on the operational Cassandra `tracking` table streams changes into Kafka.",
+          "- Spark Structured Streaming joins events with job dimensions and writes aggregates to MySQL for analytics.",
+          "- Airflow runs the continuous services plus a batch reconciliation every 10 minutes that corrects drift between Cassandra and MySQL [[c:cdc-reconcile]]; checkpointing makes the stream restartable.",
+          "- A FastAPI backend and a Streamlit dashboard show the funnel live."
+        ],
+        "vi": [
+          "- CDC trên bảng Cassandra `tracking` (nguồn vận hành) đẩy thay đổi vào Kafka.",
+          "- Spark Structured Streaming join event với job dimension rồi ghi aggregate vào MySQL để phân tích.",
+          "- Airflow chạy các service liên tục và batch reconciliation mỗi 10 phút để sửa drift giữa Cassandra và MySQL [[c:cdc-reconcile]]; checkpointing giúp stream khởi động lại được.",
+          "- Backend FastAPI và dashboard Streamlit hiển thị funnel trực tiếp."
+        ]
+      }
+    },
+    {
+      "heading": { "en": "Results", "vi": "Kết quả" },
+      "body": {
+        "en": ["- About 10–20 seconds of processing latency per event through Spark micro-batches, against a target of under 30 seconds [[c:cdc-latency]]."],
+        "vi": ["- Latency xử lý khoảng 10–20 giây mỗi event qua Spark micro-batch, so với mục tiêu dưới 30 giây [[c:cdc-latency]]."]
+      }
+    },
+    {
+      "heading": { "en": "Limits", "vi": "Giới hạn" },
+      "body": {
+        "en": [
+          "- Measured on a simulated event stream (`data_generator.py`) in a local Docker deployment, not on production traffic [[c:cdc-simulation]].",
+          "- The previous design was a daily batch; its latency was not measured as a baseline."
+        ],
+        "vi": [
+          "- Đo trên luồng event giả lập (`data_generator.py`) chạy Docker local, không phải traffic production [[c:cdc-simulation]].",
+          "- Thiết kế trước đó là batch hằng ngày; latency của nó không được đo làm baseline."
+        ]
+      }
+    }
+  ]
+}

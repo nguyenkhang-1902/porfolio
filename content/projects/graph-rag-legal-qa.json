@@ -1,0 +1,88 @@
+{
+  "id": "graph-rag-legal-qa",
+  "order": 1,
+  "title": {
+    "en": "Graph RAG for Vietnamese labour law",
+    "vi": "Graph RAG cho luật lao động Việt Nam"
+  },
+  "summary": {
+    "en": "Question answering over Vietnamese labour, wage and social-insurance law that cites the exact article — vector search plus a citation graph, running 100% locally.",
+    "vi": "Hỏi–đáp luật lao động, tiền lương, bảo hiểm xã hội có trích đúng Điều luật — vector search kết hợp citation graph, chạy 100% local."
+  },
+  "repo": "https://github.com/nguyenkhang-1902/graph-rag-legal-qa",
+  "stack": ["Python", "Neo4j", "ChromaDB", "Ollama (qwen2.5:7b-instruct)", "bge-m3", "bge-reranker-v2-m3", "FastAPI"],
+  "pipeline": {
+    "en": ["Question", "bge-m3 embedding", "ChromaDB entry points", "Neo4j REFERENCES traversal", "Cross-encoder rerank", "qwen2.5:7b answer", "Citation & temporal guardrails"],
+    "vi": ["Câu hỏi", "Embedding bge-m3", "Entry points ChromaDB", "Traversal Neo4j REFERENCES", "Rerank cross-encoder", "Trả lời qwen2.5:7b", "Guardrail trích dẫn & hiệu lực"]
+  },
+  "metric": {
+    "value": "86.4%",
+    "label": { "en": "answer accuracy on a 110-question QA set", "vi": "accuracy câu trả lời trên bộ QA 110 câu" },
+    "cite": "graphrag-qa-accuracy"
+  },
+  "chart": {
+    "title": { "en": "Multi-hop recall@10 — does the graph earn its place?", "vi": "Recall@10 câu hỏi multi-hop — graph có đáng giá không?" },
+    "cite": "graphrag-ablation",
+    "unit": "%",
+    "bars": [
+      { "label": { "en": "Dense only", "vi": "Chỉ dense" }, "value": 57.1 },
+      { "label": { "en": "Dense + graph", "vi": "Dense + graph" }, "value": 71.4 }
+    ]
+  },
+  "sections": [
+    {
+      "heading": { "en": "Problem", "vi": "Vấn đề" },
+      "body": {
+        "en": ["Workers ask legal questions in everyday language, but the answer often lives in two places at once: a law sets the rule and a decree fills in the numbers. Plain vector search finds the first article and misses the second, and a local 7B model will invent an article number when the context is thin."],
+        "vi": ["Người lao động hỏi luật bằng ngôn ngữ đời thường, nhưng câu trả lời thường nằm ở hai nơi: Luật đặt ra quy tắc, Nghị định quy định con số cụ thể. Vector search thuần tìm được Điều thứ nhất và bỏ sót Điều thứ hai, còn model 7B chạy local sẵn sàng bịa số Điều khi context mỏng."]
+      }
+    },
+    {
+      "heading": { "en": "Approach", "vi": "Cách làm" },
+      "body": {
+        "en": [
+          "- **Corpus:** 18 current documents from the national legal database — 984 articles and 3,194 clauses [[c:graphrag-corpus]].",
+          "- **Retrieval:** dense search (bge-m3 in ChromaDB) finds entry articles, a Neo4j traversal follows `REFERENCES` edges to the articles they cite, and a cross-encoder reranks the pool.",
+          "- **Three anti-hallucination layers:** a grounding prompt that must refuse without evidence, the reranker, and a post-hoc guardrail that flags any cited document missing from the context.",
+          "- **Temporal metadata:** every document carries effective and expiry dates, so the answer warns when a cited law has been superseded."
+        ],
+        "vi": [
+          "- **Corpus:** 18 văn bản hiện hành từ Cơ sở dữ liệu quốc gia về văn bản pháp luật — 984 Điều, 3.194 Khoản [[c:graphrag-corpus]].",
+          "- **Retrieval:** dense search (bge-m3 trên ChromaDB) tìm các Điều entry point, Neo4j traversal đi theo cạnh `REFERENCES` tới các Điều được dẫn chiếu, rồi cross-encoder rerank lại.",
+          "- **3 lớp chống hallucination:** prompt grounding buộc từ chối khi thiếu căn cứ, reranker, và guardrail hậu xử lý gắn cảnh báo khi câu trả lời trích văn bản không có trong context.",
+          "- **Metadata thời gian:** mỗi văn bản có ngày hiệu lực và hết hiệu lực, nên câu trả lời cảnh báo khi luật được trích đã bị thay thế."
+        ]
+      }
+    },
+    {
+      "heading": { "en": "Results", "vi": "Kết quả" },
+      "body": {
+        "en": [
+          "- 86.4% overall accuracy (95/110) across true/false, multiple-choice and open questions [[c:graphrag-qa-accuracy]].",
+          "- 15 of 15 out-of-scope questions correctly refused [[c:graphrag-qa-accuracy]].",
+          "- On multi-hop questions the graph adds 14 points of recall@10 over dense search alone [[c:graphrag-ablation]]."
+        ],
+        "vi": [
+          "- Accuracy tổng 86.4% (95/110) trên câu Đúng/Sai, trắc nghiệm và tự luận [[c:graphrag-qa-accuracy]].",
+          "- Từ chối đúng 15/15 câu ngoài phạm vi [[c:graphrag-qa-accuracy]].",
+          "- Với câu hỏi multi-hop, graph tăng thêm 14 điểm recall@10 so với chỉ dùng dense search [[c:graphrag-ablation]]."
+        ]
+      }
+    },
+    {
+      "heading": { "en": "Limits", "vi": "Giới hạn" },
+      "body": {
+        "en": [
+          "- The evaluation set is 110 curated questions: enough for a proof of concept, not a production metric.",
+          "- Accuracy moved from 89.1% to 86.4% after the corpus switched to the 2025 Employment Law; the write-up traces the change question by question — for example, its Article 38 packs four conditions with different deadlines that the 7B model mixes up [[c:graphrag-qa-accuracy]].",
+          "- A local 7B model sometimes ignores output-format constraints even after the prompt was tightened."
+        ],
+        "vi": [
+          "- Bộ eval gồm 110 câu curated: đủ chứng minh proof of concept, chưa phải chỉ số production.",
+          "- Accuracy đổi từ 89.1% xuống 86.4% sau khi corpus chuyển sang Luật Việc làm 2025; nguyên nhân được phân tích từng câu — ví dụ Điều 38 luật mới gộp bốn điều kiện với các mốc thời gian khác nhau khiến model 7B nhầm lẫn [[c:graphrag-qa-accuracy]].",
+          "- Model 7B local đôi khi bỏ qua ràng buộc định dạng đầu ra dù prompt đã được siết."
+        ]
+      }
+    }
+  ]
+}

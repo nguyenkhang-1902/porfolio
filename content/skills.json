@@ -1,0 +1,46 @@
+{
+  "evidence": {
+    "graphrag": { "label": { "en": "Graph RAG", "vi": "Graph RAG" }, "target": { "type": "project", "id": "graph-rag-legal-qa" } },
+    "ragbot": { "label": { "en": "RAG Chatbot", "vi": "RAG Chatbot" }, "target": { "type": "project", "id": "rag-chatbot-document-qa" } },
+    "cdc": { "label": { "en": "CDC Pipeline", "vi": "CDC Pipeline" }, "target": { "type": "project", "id": "recruitment-cdc-pipeline" } },
+    "c360": { "label": { "en": "Customer 360", "vi": "Customer 360" }, "target": { "type": "external", "url": "https://github.com/nguyenkhang-1902/customer-360-pipeline" } },
+    "role": { "label": { "en": "current role", "vi": "công việc hiện tại" }, "target": { "type": "section", "id": "experience" } }
+  },
+  "groups": [
+    {
+      "title": { "en": "Retrieval & evaluation", "vi": "Retrieval & evaluation" },
+      "skills": [
+        { "name": "Hybrid search (BM25 + dense, RRF)", "evidence": ["ragbot"] },
+        { "name": "Cross-encoder reranking", "evidence": ["ragbot", "graphrag"] },
+        { "name": "Neo4j graph traversal", "evidence": ["graphrag"] },
+        { "name": "ChromaDB", "evidence": ["ragbot", "graphrag"] },
+        { "name": "Retrieval evaluation (Recall@k, MRR, ablation)", "evidence": ["ragbot", "graphrag"] }
+      ]
+    },
+    {
+      "title": { "en": "LLM applications", "vi": "Ứng dụng LLM" },
+      "skills": [
+        { "name": "Ollama / local LLMs (Qwen)", "evidence": ["ragbot", "graphrag"] },
+        { "name": "LangChain", "evidence": ["ragbot"] },
+        { "name": "Guardrails & refusal", "evidence": ["ragbot", "graphrag"] }
+      ]
+    },
+    {
+      "title": { "en": "Data engineering", "vi": "Data engineering" },
+      "skills": [
+        { "name": "Kafka", "evidence": ["cdc"] },
+        { "name": "Spark (Structured Streaming, batch)", "evidence": ["cdc", "c360"] },
+        { "name": "Airflow", "evidence": ["cdc"] },
+        { "name": "Cassandra · MySQL · Postgres", "evidence": ["cdc", "role"] }
+      ]
+    },
+    {
+      "title": { "en": "Serving & infrastructure", "vi": "Serving & hạ tầng" },
+      "skills": [
+        { "name": "FastAPI", "evidence": ["ragbot", "graphrag", "cdc"] },
+        { "name": "Docker / docker compose", "evidence": ["ragbot", "cdc", "role"] },
+        { "name": "Linux VPS · Cloudflare Tunnel", "evidence": ["role"] }
+      ]
+    }
+  ]
+}

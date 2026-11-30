@@ -1,0 +1,21 @@
+{
+  "name": "Khang Nguyen",
+  "role": { "en": "AI / RAG Engineer", "vi": "AI / RAG Engineer" },
+  "location": { "en": "Ho Chi Minh City, Vietnam", "vi": "TP. Hồ Chí Minh, Việt Nam" },
+  "eyebrow": { "en": "AI / RAG Engineer · Ho Chi Minh City", "vi": "AI / RAG Engineer · TP. Hồ Chí Minh" },
+  "tagline": {
+    "en": "I build question-answering systems that cite their sources.",
+    "vi": "Tôi xây hệ thống hỏi–đáp có trích nguồn."
+  },
+  "intro": {
+    "en": "I build question-answering systems that **cite their sources** — and I measure them instead of describing them. My retrieval pipeline reaches 97.7% Recall@4 on 793 real Vietnamese legal queries [[c:ragbot-recall4]], and my Graph RAG refused every out-of-scope question in its test set [[c:graphrag-qa-accuracy]], all running locally on open models. Background in data engineering: real-time and batch pipelines with Kafka and Spark.",
+    "vi": "Tôi xây hệ thống hỏi–đáp **có trích nguồn** — và đo đạc chúng thay vì chỉ mô tả. Retrieval pipeline của tôi đạt Recall@4 97.7% trên 793 câu hỏi pháp luật tiếng Việt thật [[c:ragbot-recall4]], còn Graph RAG từ chối đúng mọi câu ngoài phạm vi trong bộ test [[c:graphrag-qa-accuracy]], tất cả chạy local trên open model. Nền tảng data engineering: real-time và batch pipeline với Kafka, Spark."
+  },
+  "availability": { "en": "Open to AI / RAG engineering roles.", "vi": "Đang tìm vị trí AI / RAG Engineer." },
+  "cv": { "en": "/cv-en.pdf", "vi": "/cv-vi.pdf" },
+  "links": {
+    "github": "https://github.com/nguyenkhang-1902",
+    "linkedin": "https://www.linkedin.com/in/khangnguyen1902/",
+    "email": null
+  }
+}
