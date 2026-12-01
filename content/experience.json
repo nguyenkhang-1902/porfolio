@@ -12,8 +12,8 @@
       },
       "highlights": [
         {
-          "en": "**Multi-domain web platform:** designed a cluster architecture (per-site brand, shared page registry, dynamic routing) and used it to launch about six branded SEO and lead-generation sites. [[c:profile-readme]]",
-          "vi": "**Nền tảng web đa domain:** thiết kế kiến trúc cluster (brand riêng mỗi site, page registry dùng chung, dynamic routing) và dùng nó để launch khoảng sáu site SEO / lead-generation. [[c:profile-readme]]"
+          "en": "**Multi-domain web platform:** designed a cluster architecture (per-site brand, shared page registry, dynamic routing) and used it to launch [about six branded SEO and lead-generation sites](c:profile-readme).",
+          "vi": "**Nền tảng web đa domain:** thiết kế kiến trúc cluster (brand riêng mỗi site, page registry dùng chung, dynamic routing) và dùng nó để launch [khoảng sáu site SEO / lead-generation](c:profile-readme)."
         },
         {
           "en": "**Deployment & infrastructure:** deployed a FastAPI/React platform to a self-managed Linux VPS with rootless Docker, self-hosted Postgres and Cloudflare Tunnel.",

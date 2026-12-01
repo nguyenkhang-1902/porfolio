@@ -26,7 +26,7 @@ if (project.metric.cite) {
   citationManager.register(project.metric.cite);
   const src = citationManager.getSource(project.metric.cite);
   if (src) {
-    metricLblHtml = renderCitationLink(escapeHtml(metricLabel), src, locale, ui['refs.viewSource']);
+    metricLblHtml = renderCitationLink(escapeHtml(metricLabel), src, locale, ui['refs.viewSource'], true);
   }
 }
 ---

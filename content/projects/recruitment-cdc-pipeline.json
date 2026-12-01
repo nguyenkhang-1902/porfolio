@@ -34,13 +34,13 @@
         "en": [
           "- CDC on the operational Cassandra `tracking` table streams changes into Kafka.",
           "- Spark Structured Streaming joins events with job dimensions and writes aggregates to MySQL for analytics.",
-          "- Airflow runs the continuous services plus a batch reconciliation every 10 minutes that corrects drift between Cassandra and MySQL [[c:cdc-reconcile]]; checkpointing makes the stream restartable.",
+          "- Airflow runs the continuous services plus a [batch reconciliation every 10 minutes](c:cdc-reconcile) that corrects drift between Cassandra and MySQL; checkpointing makes the stream restartable.",
           "- A FastAPI backend and a Streamlit dashboard show the funnel live."
         ],
         "vi": [
           "- CDC trên bảng Cassandra `tracking` (nguồn vận hành) đẩy thay đổi vào Kafka.",
           "- Spark Structured Streaming join event với job dimension rồi ghi aggregate vào MySQL để phân tích.",
-          "- Airflow chạy các service liên tục và batch reconciliation mỗi 10 phút để sửa drift giữa Cassandra và MySQL [[c:cdc-reconcile]]; checkpointing giúp stream khởi động lại được.",
+          "- Airflow chạy các service liên tục và [batch reconciliation mỗi 10 phút](c:cdc-reconcile) để sửa drift giữa Cassandra và MySQL; checkpointing giúp stream khởi động lại được.",
           "- Backend FastAPI và dashboard Streamlit hiển thị funnel trực tiếp."
         ]
       }
@@ -48,19 +48,19 @@
     {
       "heading": { "en": "Results", "vi": "Kết quả" },
       "body": {
-        "en": ["- About 10–20 seconds of processing latency per event through Spark micro-batches, against a target of under 30 seconds [[c:cdc-latency]]."],
-        "vi": ["- Latency xử lý khoảng 10–20 giây mỗi event qua Spark micro-batch, so với mục tiêu dưới 30 giây [[c:cdc-latency]]."]
+        "en": ["- [About 10–20 seconds of processing latency per event](c:cdc-latency) through Spark micro-batches, against a target of under 30 seconds."],
+        "vi": ["- Latency xử lý [khoảng 10–20 giây mỗi event](c:cdc-latency) qua Spark micro-batch, so với mục tiêu dưới 30 giây."]
       }
     },
     {
       "heading": { "en": "Limits", "vi": "Giới hạn" },
       "body": {
         "en": [
-          "- Measured on a simulated event stream (`data_generator.py`) in a local Docker deployment, not on production traffic [[c:cdc-simulation]].",
+          "- Measured on [a simulated event stream (`data_generator.py`)](c:cdc-simulation) in a local Docker deployment, not on production traffic.",
           "- The previous design was a daily batch; its latency was not measured as a baseline."
         ],
         "vi": [
-          "- Đo trên luồng event giả lập (`data_generator.py`) chạy Docker local, không phải traffic production [[c:cdc-simulation]].",
+          "- Đo trên [luồng event giả lập (`data_generator.py`)](c:cdc-simulation) chạy Docker local, không phải traffic production.",
           "- Thiết kế trước đó là batch hằng ngày; latency của nó không được đo làm baseline."
         ]
       }

@@ -34,7 +34,7 @@ const ui = getUiStrings(locale);
               </div>
               <div class="role-meta">
                 <span class="role-period mono-num">{rolePeriod}</span>
-                <span class="role-location">&bull; {role.location}</span>
+                <span class="role-location">&bull; {role.location[locale] || role.location.en}</span>
               </div>
             </header>
 

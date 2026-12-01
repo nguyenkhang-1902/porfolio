@@ -26,7 +26,7 @@ if (cite && citationManager) {
   citationManager.register(cite);
   const src = citationManager.getSource(cite);
   if (src) {
-    labelHtml = renderCitationLink(escapeHtml(label), src, locale, viewSourceText);
+    labelHtml = renderCitationLink(escapeHtml(label), src, locale, viewSourceText, true);
   }
 }
 ---

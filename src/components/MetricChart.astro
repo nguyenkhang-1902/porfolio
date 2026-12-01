@@ -23,7 +23,7 @@ if (chart.cite && citationManager) {
   citationManager.register(chart.cite);
   const src = citationManager.getSource(chart.cite);
   if (src) {
-    titleHtml = renderCitationLink(escapeHtml(title), src, locale, viewSourceText);
+    titleHtml = renderCitationLink(escapeHtml(title), src, locale, viewSourceText, true);
   }
 }
 ---

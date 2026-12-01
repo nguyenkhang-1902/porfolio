@@ -63,7 +63,7 @@ export interface ExperienceRole {
   company: string;
   title: L10n;
   period: L10n;
-  location: string;
+  location: L10n;
   cite: string | null;
   summary: L10n;
   highlights: L10n[];

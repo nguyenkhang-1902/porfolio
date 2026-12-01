@@ -32,7 +32,7 @@ const basePath = locale === 'en' ? '/work' : '/vi/work';
           citationManager.register(p.metric.cite);
           const src = citationManager.getSource(p.metric.cite);
           if (src) {
-            metricLblHtml = renderCitationLink(escapeHtml(metricLabel), src, locale, ui['refs.viewSource']);
+            metricLblHtml = renderCitationLink(escapeHtml(metricLabel), src, locale, ui['refs.viewSource'], true);
           }
         }
 

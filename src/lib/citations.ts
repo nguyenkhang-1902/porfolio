@@ -88,11 +88,13 @@ export function renderCitationLink(
   phraseHtml: string,
   source: Source,
   locale: Locale,
-  viewSourceText: string = 'View source'
+  viewSourceText: string = 'View source',
+  box: boolean = false
 ): string {
   const label = source.label[locale] || source.label.en;
   const popoverId = `cite-popover-${++popoverCounter}`;
-  return `<span class="cite-anchor"><button type="button" class="cite-link" popovertarget="${popoverId}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">${phraseHtml}</button>${citePopoverHtml(popoverId, source, locale, viewSourceText)}</span>`;
+  const cls = box ? 'cite-link cite-link-box' : 'cite-link';
+  return `<span class="cite-anchor"><button type="button" class="${cls}" popovertarget="${popoverId}" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}">${phraseHtml}</button>${citePopoverHtml(popoverId, source, locale, viewSourceText)}</span>`;
 }
 
 // Legacy superscript form, kept for compatibility.
