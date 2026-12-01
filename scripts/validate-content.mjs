@@ -33,10 +33,10 @@ const sources = at('sources.json') || {};
 const sourceIds = new Set(Object.keys(sources));
 const checkCite = (id, where) => { if (id != null && !sourceIds.has(id)) err(`${where}: cite "${id}" has no source`); };
 
-const CITE_RE = /\[\[c:([a-z0-9-]+)\]\]/g;
+const CITE_RE = /\[\[c:([a-z0-9-]+)\]\]|\]\(c:([a-z0-9-]+)\)/g;
 function walk(node, f, path) {
   if (typeof node === 'string') {
-    for (const m of node.matchAll(CITE_RE)) if (!sourceIds.has(m[1])) err(`${rel(f)} ${path}: citation [[c:${m[1]}]] has no source`);
+    for (const m of node.matchAll(CITE_RE)) { const cid = m[1] || m[2]; if (!sourceIds.has(cid)) err(`${rel(f)} ${path}: citation c:${cid} has no source`); }
     return;
   }
   if (Array.isArray(node)) return node.forEach((v, i) => walk(v, f, `${path}[${i}]`));
