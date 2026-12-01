@@ -1,7 +1,6 @@
 ---
 import type { Locale, ProjectChart } from '../lib/types';
 import type { CitationManager } from '../lib/citations';
-import { getSources } from '../lib/content';
 import { renderCitationButton } from '../lib/citations';
 
 interface Props {
@@ -23,7 +22,7 @@ let citeHtml = '';
 if (chart.cite && citationManager) {
   const num = citationManager.register(chart.cite);
   if (num !== null) {
-    const src = getSources()[chart.cite];
+    const src = citationManager.getSource(chart.cite);
     if (src) {
       citeHtml = renderCitationButton(num, chart.cite, src, locale, viewSourceText);
     }

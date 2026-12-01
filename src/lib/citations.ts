@@ -34,6 +34,10 @@ export class CitationManager {
     return num;
   }
 
+  getSource(id: string): Source | undefined {
+    return this.sources[id];
+  }
+
   getCitations(): PageCitation[] {
     return [...this.order];
   }
@@ -68,6 +72,13 @@ export function renderInlineMarkdown(str: string): string {
   return out;
 }
 
+// Each rendered citation popover needs a DOM id that is unique even when the
+// same source is cited several times on one page — otherwise every repeated
+// superscript's popovertarget resolves to the first match. A module-level
+// counter guarantees uniqueness; the displayed [number] still reflects the
+// citation's order.
+let popoverCounter = 0;
+
 export function renderCitationButton(
   num: number,
   _id: string,
@@ -77,9 +88,9 @@ export function renderCitationButton(
 ): string {
   const label = source.label[locale] || source.label.en;
   const kind = source.kind;
-  const popoverId = `cite-popover-${num}`;
+  const popoverId = `cite-popover-${++popoverCounter}`;
 
-  return `<span class="cite-anchor"><button type="button" class="cite-btn" popovertarget="${popoverId}" aria-expanded="false" aria-label="Citation [${num}]: ${escapeHtml(label)}" title="${escapeHtml(label)}"><sup class="cite-sup">[${num}]</sup></button><span id="${popoverId}" popover="auto" class="cite-popover"><span class="cite-popover-meta"><span class="cite-badge ${kind}">${kind}</span><span class="cite-num">[${num}]</span></span><span class="cite-popover-label">${escapeHtml(label)}</span><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer" class="cite-popover-link">${escapeHtml(viewSourceText)} <span aria-hidden="true">&rarr;</span></a></span></span>`;
+  return `<span class="cite-anchor"><button type="button" class="cite-btn" popovertarget="${popoverId}" aria-label="Citation [${num}]: ${escapeHtml(label)}" title="${escapeHtml(label)}"><sup class="cite-sup">[${num}]</sup></button><span id="${popoverId}" popover="auto" class="cite-popover"><span class="cite-popover-meta"><span class="cite-badge ${kind}">${kind}</span><span class="cite-num">[${num}]</span></span><span class="cite-popover-label">${escapeHtml(label)}</span><a href="${escapeHtml(source.url)}" target="_blank" rel="noopener noreferrer" class="cite-popover-link">${escapeHtml(viewSourceText)} <span aria-hidden="true">&rarr;</span></a></span></span>`;
 }
 
 export function renderRichText(
@@ -88,11 +99,9 @@ export function renderRichText(
   manager: CitationManager,
   viewSourceText: string = 'View source'
 ): string {
-  // Extract [[c:id]] tokens, replace with citation buttons
-  // Note: We need to parse markdown inline, but preserve our generated citation HTML
+  // Extract [[c:id]] tokens, replace with citation buttons.
   const CITE_REGEX = /\[\[c:([a-z0-9-]+)\]\]/g;
 
-  // Split text by citations
   const parts: string[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -104,8 +113,8 @@ export function renderRichText(
     }
     const id = match[1];
     const num = manager.register(id);
-    if (num !== null) {
-      const src = getSources()[id];
+    const src = manager.getSource(id);
+    if (num !== null && src) {
       parts.push(renderCitationButton(num, id, src, locale, viewSourceText));
     }
     lastIndex = match.index + match[0].length;

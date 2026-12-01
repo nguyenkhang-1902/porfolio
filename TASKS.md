@@ -37,3 +37,10 @@ Coordinated through this repo. Keep to your lane (see README). Mark items done i
 - `ReplayTrace` shape (`CONTENT.md`) is the interface between the demo UI and the future exporter — bump `schema_version` on any breaking change.
 - `[[c:id]]` citation convention + `sources.json` ids.
 - `/content` is the single source of truth for all copy and numbers.
+
+## D. Review follow-ups (2026-12-01)
+
+- [x] D1. Light mode reworked to a true white-pastel theme (forest→earth→water kept); header, demo panels and bar tracks retinted for light. See DESIGN-BRIEF.md.
+- [x] D2. Fixed from `/code-review`: duplicate citation popover ids when a source is cited more than once, "Articles used" listing every article, sources.json re-read per citation, and a static `aria-expanded`.
+- [ ] D3. Replay demo question picker — the player renders only `traces[0]`, the serialized `data-traces` attribute is unused, and the intro says "Pick a question". Build a switcher when the exporter adds multiple real traces. (Antigravity)
+- [ ] D4. Commit `package-lock.json` for reproducible installs. (Antigravity)

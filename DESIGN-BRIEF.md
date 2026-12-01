@@ -26,13 +26,15 @@ Accents form a natural arc (green → amber → cyan) at similar saturation so t
 
 ## Palette (starting values — tune for AA contrast)
 
-**Light theme** (moody natural tones; water zone lightens toward the footer, text flips pale→ink as its background crosses ~60% luminance):
+**Light theme** (true light: white-pastel surfaces, dark ink text, forest→earth→water kept as soft tints — reworked 2026-12-01):
 
 | Biome | bg | text | muted | accent |
 |---|---|---|---|---|
-| 🌲 Forest | `#16281E` | `#EAF1EA` | `#9DB3A4` | `#7FB069` |
-| 🟤 Earth | `#2C2017` | `#F3EADF` | `#BBA891` | `#C8873F` |
-| 🌊 Water | `#184A5A` → `#CFE8EE` | `#E9F6FA` / `#123038` | `#9DBEC7` | `#3AA6B9` |
+| 🌲 Forest | `#E7F1E9` | `#1B2E22` | `#5C7064` | `#3E7D52` |
+| 🟤 Earth | `#F7F0E6` | `#2C2117` | `#6E5D49` | `#B06A2C` |
+| 🌊 Water | `#E7F3F6` | `#123038` | `#456B74` | `#2A8CA0` |
+
+Page background is a light gradient `#EAF3EC → #F7F0E6 → #E4F1F5`; surfaces/tiles are near-white (`rgba(255,255,255,.72)`). Dark-first component overlays are retinted for light under `html[data-theme='light']` in `theme.css`.
 
 **Dark theme** (toggle; also the default when the OS prefers dark):
 

@@ -12,61 +12,59 @@
   --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-smooth: 400ms cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Light Theme (Default OS Light or [data-theme="light"]) */
+  /* Light Theme (default / [data-theme="light"]) — true light: white-pastel
+     surfaces, dark ink text, forest -> earth -> water kept as soft tints. */
   --page-gradient: linear-gradient(
     180deg,
-    #16281e 0%,
-    #1d3226 15%,
-    #242c20 28%,
-    #2c2017 40%,
-    #27211b 58%,
-    #184a5a 72%,
-    #2c697b 85%,
-    #b9dce5 96%,
-    #cfe8ee 100%
+    #eaf3ec 0%,
+    #eef2e8 22%,
+    #f7f0e6 46%,
+    #f4eee6 62%,
+    #eaf2f4 80%,
+    #e4f1f5 100%
   );
 
   --flow-gradient: linear-gradient(
     180deg,
-    #7fb069 0%,
-    #a3ab4e 25%,
-    #c8873f 50%,
-    #69a28c 75%,
-    #3aa6b9 100%
+    #3e7d52 0%,
+    #8a9a3e 25%,
+    #b06a2c 50%,
+    #4f96a0 75%,
+    #2a8ca0 100%
   );
 
   /* Biome Forest */
-  --forest-bg: #16281e;
-  --forest-text: #eaf1ea;
-  --forest-muted: #9db3a4;
-  --forest-accent: #7fb069;
-  --forest-border: rgba(127, 176, 105, 0.25);
-  --forest-surface: rgba(22, 40, 30, 0.65);
-  --forest-surface-hover: rgba(28, 52, 38, 0.85);
+  --forest-bg: #e7f1e9;
+  --forest-text: #1b2e22;
+  --forest-muted: #5c7064;
+  --forest-accent: #3e7d52;
+  --forest-border: rgba(62, 125, 82, 0.22);
+  --forest-surface: rgba(255, 255, 255, 0.72);
+  --forest-surface-hover: rgba(255, 255, 255, 0.95);
 
   /* Biome Earth */
-  --earth-bg: #2c2017;
-  --earth-text: #f3eadf;
-  --earth-muted: #bba891;
-  --earth-accent: #c8873f;
-  --earth-border: rgba(200, 135, 63, 0.25);
-  --earth-surface: rgba(44, 32, 23, 0.65);
-  --earth-surface-hover: rgba(56, 42, 30, 0.85);
+  --earth-bg: #f7f0e6;
+  --earth-text: #2c2117;
+  --earth-muted: #6e5d49;
+  --earth-accent: #b06a2c;
+  --earth-border: rgba(176, 106, 44, 0.22);
+  --earth-surface: rgba(255, 255, 255, 0.72);
+  --earth-surface-hover: rgba(255, 255, 255, 0.95);
 
   /* Biome Water */
-  --water-bg: #184a5a;
-  --water-text: #e9f6fa;
+  --water-bg: #e7f3f6;
+  --water-text: #123038;
   --water-text-light: #123038;
-  --water-muted: #9dbec7;
-  --water-muted-light: #2d5863;
-  --water-accent: #3aa6b9;
-  --water-accent-light: #0d7b8f;
-  --water-border: rgba(58, 166, 185, 0.28);
-  --water-surface: rgba(24, 74, 90, 0.65);
-  --water-surface-hover: rgba(30, 92, 112, 0.85);
+  --water-muted: #456b74;
+  --water-muted-light: #456b74;
+  --water-accent: #2a8ca0;
+  --water-accent-light: #1f7488;
+  --water-border: rgba(42, 140, 160, 0.24);
+  --water-surface: rgba(255, 255, 255, 0.72);
+  --water-surface-hover: rgba(255, 255, 255, 0.95);
 
   /* Focus outline */
-  --focus-ring: 2px solid #7fb069;
+  --focus-ring: 2px solid #3e7d52;
 }
 
 /* Dark Theme values (applied via data-theme="dark" or media query when no preference set) */
@@ -211,12 +209,79 @@ html[data-theme='dark'] {
   --focus-ring: 2px solid var(--water-accent);
 }
 
-/* When in light mode, contact / bottom of water zone lightens, text flips to ink */
+/* When in light mode, contact / bottom of water zone keeps ink text on white */
 html:not([data-theme='dark']) [data-biome='water'].water-light-zone {
   --biome-text: var(--water-text-light);
   --biome-muted: var(--water-muted-light);
   --biome-accent: var(--water-accent-light);
-  --biome-border: rgba(13, 123, 143, 0.25);
-  --biome-surface: rgba(255, 255, 255, 0.6);
-  --biome-surface-hover: rgba(255, 255, 255, 0.85);
+  --biome-border: rgba(31, 116, 136, 0.25);
+  --biome-surface: rgba(255, 255, 255, 0.85);
+  --biome-surface-hover: rgba(255, 255, 255, 0.95);
+}
+
+/* Light-mode retints: the UI was authored dark-first, so these overlays use
+   white-on-dark values. On the light theme they flip to black-on-light so
+   headers, demo panels and bar tracks stay visible. */
+html[data-theme='light'] .site-header {
+  background: rgba(255, 255, 255, 0.82);
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+html[data-theme='light'] .lang-btn,
+html[data-theme='light'] .theme-btn {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.12);
+}
+html[data-theme='light'] .lang-btn:hover,
+html[data-theme='light'] .theme-btn:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
+html[data-theme='light'] code {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+html[data-theme='light'] .cite-badge {
+  background: rgba(0, 0, 0, 0.06);
+}
+html[data-theme='light'] .cite-popover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+html[data-theme='light'] .card:hover {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+html[data-theme='light'] .flow-path-bg {
+  stroke: rgba(0, 0, 0, 0.1);
+}
+html[data-theme='light'] .step-panel {
+  background: rgba(0, 0, 0, 0.03);
+}
+html[data-theme='light'] .panel-header {
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+html[data-theme='light'] .chart-row-bar-wrap,
+html[data-theme='light'] .ep-bar-wrap {
+  background: rgba(0, 0, 0, 0.08);
+}
+html[data-theme='light'] .step-indicator {
+  background: rgba(0, 0, 0, 0.03);
+}
+html[data-theme='light'] .speed-btn.active,
+html[data-theme='light'] .speed-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+html[data-theme='light'] .edge-card,
+html[data-theme='light'] .rerank-row,
+html[data-theme='light'] .answer-text,
+html[data-theme='light'] .guardrail-card {
+  background: rgba(0, 0, 0, 0.03);
+}
+html[data-theme='light'] .used-article-chip {
+  background: rgba(0, 0, 0, 0.04);
+}
+html[data-theme='light'] .gr-val,
+html[data-theme='light'] .step-status-ok,
+html[data-theme='light'] .rank-delta.up {
+  color: #2f8f4e;
+}
+html[data-theme='light'] .rank-delta.down {
+  color: #cf4b4b;
 }

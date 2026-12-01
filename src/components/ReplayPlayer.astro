@@ -15,6 +15,17 @@ if (!traces || traces.length === 0) {
 }
 
 const initialTrace = traces[0];
+
+// Articles that actually grounded the answer = the final reranked context
+// (fall back to the dense entry points when there was no rerank step), not
+// every retrieved candidate in `articles`.
+const usedIds = initialTrace.steps.rerank
+  ? initialTrace.steps.rerank.after.map((a) => a.article_id)
+  : initialTrace.steps.entry_points.items.map((i) => i.article_id);
+const usedArticles = usedIds.map((id) => ({
+  id,
+  ...(initialTrace.articles[id] || { title: id, excerpt: '' }),
+}));
 ---
 
 <div class="replay-player card" id="replay-player" data-traces={JSON.stringify(traces)}>
@@ -274,7 +285,7 @@ const initialTrace = traces[0];
           <div class="articles-used-wrap">
             <span class="articles-used-lbl">{ui['demo.articlesUsed']}:</span>
             <div class="articles-used-chips">
-              {Object.entries(initialTrace.articles).map(([, art]) => (
+              {usedArticles.map((art) => (
                 <span class="used-article-chip" title={art.excerpt}>
                   &#128196; {art.title}
                 </span>
