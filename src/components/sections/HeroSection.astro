@@ -119,12 +119,12 @@ const cvHref = profile.cv[locale] || profile.cv.en;
     cursor: pointer;
   }
   .btn-primary {
-    background: var(--biome-accent);
-    color: #0c140f;
-    border: 1px solid transparent;
+    background: color-mix(in srgb, var(--biome-accent) 16%, transparent);
+    color: var(--biome-text);
+    border: 2px solid var(--biome-accent);
   }
   .btn-primary:hover {
-    filter: brightness(1.1);
+    background: color-mix(in srgb, var(--biome-accent) 30%, transparent);
     transform: translateY(-1px);
   }
   .btn-secondary {

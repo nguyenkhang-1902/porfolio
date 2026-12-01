@@ -144,20 +144,11 @@ code {
   }
 }
 
-/* Seam blend overlays between biomes */
+/* Seam dividers removed — the scroll-driven ambient background (BaseLayout)
+   now provides the smooth biome-to-biome colour transition, so the old dark
+   blend band is gone. */
 .seam-blend {
   position: relative;
-}
-.seam-blend::before {
-  content: '';
-  position: absolute;
-  top: -4rem;
-  left: 0;
-  right: 0;
-  height: 8rem;
-  pointer-events: none;
-  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.08) 50%, transparent);
-  z-index: 1;
 }
 
 /* The Flow Line (cohesion rule #2) */
