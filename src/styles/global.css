@@ -319,6 +319,29 @@ html[data-theme='light'] .site-header {
   position: relative;
 }
 
+/* Inline citation: the cited phrase is underlined and clickable (no [1]). */
+.cite-link {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--biome-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 2px;
+  transition: color var(--transition-fast), text-decoration-thickness var(--transition-fast);
+}
+.cite-link:hover,
+.cite-link:focus-visible {
+  color: var(--biome-accent);
+  text-decoration-thickness: 2.5px;
+}
+
 .cite-popover {
   margin: 0;
   position: absolute;

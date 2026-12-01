@@ -1,7 +1,7 @@
 ---
 import type { Locale, Project } from '../lib/types';
-import { getUiStrings, getSources } from '../lib/content';
-import { CitationManager, renderBodyLines, renderCitationButton } from '../lib/citations';
+import { getUiStrings } from '../lib/content';
+import { CitationManager, renderBodyLines, renderCitationLink, escapeHtml } from '../lib/citations';
 import MetricChart from './MetricChart.astro';
 import References from './References.astro';
 
@@ -19,15 +19,14 @@ const summary = project.summary[locale] || project.summary.en;
 const pipelineStages = project.pipeline[locale] || project.pipeline.en || [];
 const backHref = locale === 'en' ? '/#work' : '/vi/#work';
 
-// Metric citation
-let metricCiteHtml = '';
+// Metric citation: the label becomes an underlined, clickable source link.
+const metricLabel = project.metric.label[locale] || project.metric.label.en;
+let metricLblHtml = escapeHtml(metricLabel);
 if (project.metric.cite) {
-  const num = citationManager.register(project.metric.cite);
-  if (num !== null) {
-    const src = getSources()[project.metric.cite];
-    if (src) {
-      metricCiteHtml = renderCitationButton(num, project.metric.cite, src, locale, ui['refs.viewSource']);
-    }
+  citationManager.register(project.metric.cite);
+  const src = citationManager.getSource(project.metric.cite);
+  if (src) {
+    metricLblHtml = renderCitationLink(escapeHtml(metricLabel), src, locale, ui['refs.viewSource']);
   }
 }
 ---
@@ -75,11 +74,8 @@ if (project.metric.cite) {
     <div class="case-metric-card card">
       <div class="case-metric-header">
         <span class="metric-val mono-num">{project.metric.value}</span>
-        {metricCiteHtml && <Fragment set:html={metricCiteHtml} />}
       </div>
-      <p class="metric-lbl">
-        {project.metric.label[locale] || project.metric.label.en}
-      </p>
+      <p class="metric-lbl" set:html={metricLblHtml} />
     </div>
 
     <!-- Pipeline visualization: A -> B -> C -->

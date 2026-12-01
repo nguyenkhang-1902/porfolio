@@ -1,8 +1,8 @@
 ---
 import type { Locale, Project } from '../../lib/types';
 import type { CitationManager } from '../../lib/citations';
-import { getSources, getUiStrings } from '../../lib/content';
-import { renderCitationButton } from '../../lib/citations';
+import { getUiStrings } from '../../lib/content';
+import { renderCitationLink, escapeHtml } from '../../lib/citations';
 
 interface Props {
   projects: Project[];
@@ -27,14 +27,12 @@ const basePath = locale === 'en' ? '/work' : '/vi/work';
         const metricLabel = p.metric.label[locale] || p.metric.label.en;
         const href = `${basePath}/${p.id}`;
 
-        let metricCiteHtml = '';
+        let metricLblHtml = escapeHtml(metricLabel);
         if (p.metric.cite) {
-          const num = citationManager.register(p.metric.cite);
-          if (num !== null) {
-            const src = getSources()[p.metric.cite];
-            if (src) {
-              metricCiteHtml = renderCitationButton(num, p.metric.cite, src, locale, ui['refs.viewSource']);
-            }
+          citationManager.register(p.metric.cite);
+          const src = citationManager.getSource(p.metric.cite);
+          if (src) {
+            metricLblHtml = renderCitationLink(escapeHtml(metricLabel), src, locale, ui['refs.viewSource']);
           }
         }
 
@@ -53,10 +51,7 @@ const basePath = locale === 'en' ? '/work' : '/vi/work';
 
               <div class="project-metric-banner">
                 <span class="project-metric-val mono-num">{p.metric.value}</span>
-                <span class="project-metric-lbl">
-                  {metricLabel}
-                  {metricCiteHtml && <Fragment set:html={metricCiteHtml} />}
-                </span>
+                <span class="project-metric-lbl" set:html={metricLblHtml} />
               </div>
 
               <div class="project-stack">

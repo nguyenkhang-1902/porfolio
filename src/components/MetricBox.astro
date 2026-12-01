@@ -1,8 +1,7 @@
 ---
 import type { Locale } from '../lib/types';
 import type { CitationManager } from '../lib/citations';
-import { getSources } from '../lib/content';
-import { renderCitationButton } from '../lib/citations';
+import { renderCitationLink, escapeHtml } from '../lib/citations';
 
 interface Props {
   value: string;
@@ -22,14 +21,12 @@ const {
   viewSourceText = 'View source',
 } = Astro.props;
 
-let citeHtml = '';
+let labelHtml = escapeHtml(label);
 if (cite && citationManager) {
-  const num = citationManager.register(cite);
-  if (num !== null) {
-    const src = getSources()[cite];
-    if (src) {
-      citeHtml = renderCitationButton(num, cite, src, locale, viewSourceText);
-    }
+  citationManager.register(cite);
+  const src = citationManager.getSource(cite);
+  if (src) {
+    labelHtml = renderCitationLink(escapeHtml(label), src, locale, viewSourceText);
   }
 }
 ---
@@ -39,9 +36,8 @@ if (cite && citationManager) {
     <span class="metric-val mono-num" data-countup-target={value}>
       {value}
     </span>
-    {citeHtml && <Fragment set:html={citeHtml} />}
   </div>
-  <p class="metric-lbl">{label}</p>
+  <p class="metric-lbl" set:html={labelHtml} />
 </div>
 
 <script>

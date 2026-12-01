@@ -1,7 +1,7 @@
 ---
 import type { Locale, ProjectChart } from '../lib/types';
 import type { CitationManager } from '../lib/citations';
-import { renderCitationButton } from '../lib/citations';
+import { renderCitationLink, escapeHtml } from '../lib/citations';
 
 interface Props {
   chart: ProjectChart;
@@ -18,22 +18,19 @@ const {
 } = Astro.props;
 
 const title = chart.title[locale] || chart.title.en;
-let citeHtml = '';
+let titleHtml = escapeHtml(title);
 if (chart.cite && citationManager) {
-  const num = citationManager.register(chart.cite);
-  if (num !== null) {
-    const src = citationManager.getSource(chart.cite);
-    if (src) {
-      citeHtml = renderCitationButton(num, chart.cite, src, locale, viewSourceText);
-    }
+  citationManager.register(chart.cite);
+  const src = citationManager.getSource(chart.cite);
+  if (src) {
+    titleHtml = renderCitationLink(escapeHtml(title), src, locale, viewSourceText);
   }
 }
 ---
 
 <div class="metric-chart-card card" role="region" aria-label={title}>
   <div class="chart-header">
-    <h4 class="chart-title">{title}</h4>
-    {citeHtml && <Fragment set:html={citeHtml} />}
+    <h4 class="chart-title" set:html={titleHtml} />
   </div>
 
   <div class="chart-bars">
