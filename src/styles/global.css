@@ -34,13 +34,19 @@ html {
 
 body {
   font-family: var(--font-sans);
-  background: var(--page-gradient);
-  background-attachment: fixed;
+  background-color: var(--forest-bg);
+  transition: background-color 700ms ease;
   color: var(--forest-text);
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
 }
+
+/* Ambient background shifts to the biome of the section crossing the viewport
+   centre (driven by an IntersectionObserver in BaseLayout). */
+body[data-active-biome='forest'] { background-color: var(--forest-bg); }
+body[data-active-biome='earth'] { background-color: var(--earth-bg); }
+body[data-active-biome='water'] { background-color: var(--water-bg); }
 
 /* Skip link */
 .skip-to-content {

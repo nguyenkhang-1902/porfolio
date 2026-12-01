@@ -87,5 +87,44 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://nguyenkh
         }
       });
     </script>
+    <!-- Ambient background: shift to the biome of the section at the viewport
+         centre as you scroll (deterministic: the section containing the
+         vertical midpoint wins). -->
+    <script is:inline>
+      (function () {
+        function setup() {
+          var sections = Array.prototype.slice.call(
+            document.querySelectorAll('[data-biome]')
+          );
+          if (!sections.length) return;
+          var ticking = false;
+          function update() {
+            ticking = false;
+            var mid = window.scrollY + window.innerHeight / 2;
+            var current = sections[0];
+            for (var i = 0; i < sections.length; i++) {
+              var top = sections[i].getBoundingClientRect().top + window.scrollY;
+              if (mid >= top) current = sections[i];
+              else break;
+            }
+            var b = current.getAttribute('data-biome');
+            if (b && document.body.getAttribute('data-active-biome') !== b) {
+              document.body.setAttribute('data-active-biome', b);
+            }
+          }
+          function onScroll() {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(update);
+            }
+          }
+          window.addEventListener('scroll', onScroll, { passive: true });
+          window.addEventListener('resize', onScroll, { passive: true });
+          update();
+        }
+        setup();
+        document.addEventListener('astro:after-swap', setup);
+      })();
+    </script>
   </body>
 </html>

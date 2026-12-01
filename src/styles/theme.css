@@ -285,3 +285,7 @@ html[data-theme='light'] .rank-delta.up {
 html[data-theme='light'] .rank-delta.down {
   color: #cf4b4b;
 }
+html[data-theme='light'] .stack-badge,
+html[data-theme='light'] .hero-status {
+  background: rgba(0, 0, 0, 0.03);
+}
