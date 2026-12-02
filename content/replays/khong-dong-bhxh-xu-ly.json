@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "id": "khong-dong-bhxh-xu-ly",
+  "kind": "multi_hop",
+  "fixture": false,
+  "question": {
+    "vi": "Công ty tôi cố tình không đóng bảo hiểm xã hội. Bị xử lý thế nào?",
+    "en": "My company deliberately avoids paying social insurance. How is that handled?"
+  },
+  "run": {
+    "date": "2026-12-02",
+    "source_commit": "e2d6989",
+    "embedder": "BAAI/bge-m3",
+    "reranker": "BAAI/bge-reranker-v2-m3",
+    "model": "qwen2.5:7b-instruct",
+    "hardware": "RTX 3050 6GB / 32GB RAM"
+  },
+  "steps": {
+    "embed": {
+      "ms": 3569.6
+    },
+    "entry_points": {
+      "ms": 0.0,
+      "items": [
+        {
+          "article_id": "12-2022-nd-cp_dieu-39",
+          "score": 0.6358
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-39",
+          "score": 0.6241
+        },
+        {
+          "article_id": "25-2008-qh12_dieu-49",
+          "score": 0.6222
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-132",
+          "score": 0.6173
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-38",
+          "score": 0.6151
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-41",
+          "score": 0.6142
+        },
+        {
+          "article_id": "158-2025-nd-cp_dieu-28",
+          "score": 0.61
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-9",
+          "score": 0.6025
+        }
+      ]
+    },
+    "traversal": {
+      "ms": 58.4,
+      "edges": [
+        {
+          "from_article_id": "12-2022-nd-cp_dieu-39",
+          "to_id": "41-2024-qh15_dieu-23",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-38",
+          "to_id": "41-2024-qh15_dieu-28",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-38",
+          "to_id": "41-2024-qh15_dieu-39",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-38",
+          "to_id": "41-2024-qh15_dieu-34",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-39",
+          "to_id": "41-2024-qh15_dieu-35",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-39",
+          "to_id": "41-2024-qh15_dieu-34",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-39",
+          "to_id": "41-2024-qh15_dieu-31",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-39",
+          "to_id": "41-2024-qh15_dieu-28",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-9",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-9",
+          "to_id": "41-2024-qh15_dieu-41",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-9",
+          "to_id": "41-2024-qh15_dieu-40",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-9",
+          "to_id": "41-2024-qh15_dieu-34",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-9",
+          "to_id": "41-2024-qh15_dieu-33",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-9",
+          "to_id": "41-2024-qh15_dieu-37",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-2",
+          "to_id": "45-2019-qh14_dieu-169",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-2",
+          "to_id": "41-2024-qh15_dieu-33",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-2",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-23",
+          "to_id": "41-2024-qh15_dieu-109",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-23",
+          "to_id": "41-2024-qh15_dieu-85",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-23",
+          "to_id": "41-2024-qh15_dieu-67",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-23",
+          "to_id": "41-2024-qh15_dieu-22",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-23",
+          "to_id": "41-2024-qh15_dieu-21",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-28",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-28",
+          "to_id": "41-2024-qh15_dieu-27",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-31",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-33",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-34",
+          "to_id": "41-2024-qh15_dieu-33",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-34",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-35",
+          "to_id": "41-2024-qh15_dieu-38",
+          "relationship_type": "REFERENCES"
+        }
+      ],
+      "added_ids": [
+        "41-2024-qh15_dieu-109",
+        "41-2024-qh15_dieu-2",
+        "41-2024-qh15_dieu-21",
+        "41-2024-qh15_dieu-22",
+        "41-2024-qh15_dieu-23",
+        "41-2024-qh15_dieu-27",
+        "41-2024-qh15_dieu-28",
+        "41-2024-qh15_dieu-31",
+        "41-2024-qh15_dieu-33",
+        "41-2024-qh15_dieu-34",
+        "41-2024-qh15_dieu-35",
+        "41-2024-qh15_dieu-37",
+        "41-2024-qh15_dieu-40",
+        "41-2024-qh15_dieu-67",
+        "41-2024-qh15_dieu-85",
+        "45-2019-qh14_dieu-169"
+      ]
+    },
+    "rerank": {
+      "ms": 28908.5,
+      "before": [
+        "12-2022-nd-cp_dieu-39",
+        "41-2024-qh15_dieu-39",
+        "25-2008-qh12_dieu-49",
+        "41-2024-qh15_dieu-132",
+        "41-2024-qh15_dieu-38",
+        "41-2024-qh15_dieu-41",
+        "158-2025-nd-cp_dieu-28",
+        "41-2024-qh15_dieu-9",
+        "41-2024-qh15_dieu-23",
+        "41-2024-qh15_dieu-28",
+        "41-2024-qh15_dieu-34",
+        "41-2024-qh15_dieu-35",
+        "41-2024-qh15_dieu-31",
+        "41-2024-qh15_dieu-2",
+        "41-2024-qh15_dieu-40"
+      ],
+      "after": [
+        {
+          "article_id": "41-2024-qh15_dieu-41",
+          "score": 0.8693
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-40",
+          "score": 0.6375
+        },
+        {
+          "article_id": "12-2022-nd-cp_dieu-39",
+          "score": 0.5206
+        },
+        {
+          "article_id": "25-2008-qh12_dieu-49",
+          "score": 0.4695
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-132",
+          "score": 0.3916
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-35",
+          "score": 0.3194
+        },
+        {
+          "article_id": "158-2025-nd-cp_dieu-28",
+          "score": 0.1916
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-39",
+          "score": 0.174
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-38",
+          "score": 0.1559
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-2",
+          "score": 0.1336
+        }
+      ]
+    },
+    "answer": {
+      "ms": 54917.4,
+      "text_vi": "Công ty bạn cố tình không đóng bảo hiểm xã hội cho người lao động sẽ bị xử lý như sau:\n\n1. Bắt buộc đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội, bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội, quỹ bảo hiểm thất nghiệp (Điều 41-2024-qh15_dieu-41).\n\n2. Xử phạt vi phạm hành chính hoặc truy cứu trách nhiệm hình sự theo quy định của pháp luật (Điều 41-2024-qh15_dieu-41).\n\n3. Không xem xét trao tặng các danh hiệu thi đua, hình thức khen thưởng (Điều 41-2024-qh15_dieu-41).\n\n4. Phạt tiền từ 50.000.000 đồng đến 75.000.000 đồng đối với người sử dụng lao động có hành vi trốn đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp nhưng chưa đến mức truy cứu trách nhiệm hình sự (Điều 12-2022-nd-cp_dieu-39).\n\n5. Phạt tiền từ 12% đến 15% tổng số tiền phải đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp tại thời điểm lập biên bản vi phạm hành chính nhưng tối đa không quá 75.000.000 đồng đối với người sử dụng lao động có hành vi không đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp cho toàn bộ người lao động thuộc diện tham gia bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp nhưng chưa đến mức truy cứu trách nhiệm hình sự (Điều 12-2022-nd-cp_dieu-39).\n\nChưa tìm thấy quy định cụ thể trong dữ liệu về các biện pháp khác.",
+      "summary_en": "How an employer that evades social-insurance contributions is handled is defined across two linked articles: the question matches the enforcement article by vector, and the graph pulls in the related penalty/obligation article through a reference edge that plain vector search missed."
+    },
+    "guardrails": {
+      "hallucinated_citations": [],
+      "temporal_warnings": []
+    }
+  },
+  "articles": {
+    "12-2022-nd-cp_dieu-39": {
+      "title": "12/2022/ND-CP — Điều 39",
+      "excerpt": "Vi phạm quy định về đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp\n1. Phạt tiền từ 500.000 đồng đến 1.000.000 đồng đối với người lao động có hành vi thỏa thuận với người sử dụng lao động không tham gia bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp, tham gia không đúng đối t",
+      "url": null,
+      "is_external": false
+    },
+    "158-2025-nd-cp_dieu-28": {
+      "title": "158/2025/ND-CP — Điều 28",
+      "excerpt": "Căn cứ xác nhận thời gian đóng bảo hiểm xã hội\n1. Căn cứ xác định người sử dụng lao động không còn khả năng đóng bảo hiểm xã hội cho người lao động:\n\na) Quyết định tuyên bố phá sản của Tòa án đối với trường hợp đã có quyết định tuyên bố phá sản của Tòa án theo quy định của pháp l",
+      "url": null,
+      "is_external": false
+    },
+    "25-2008-qh12_dieu-49": {
+      "title": "25/2008/QH12 — Điều 49",
+      "excerpt": "Xử lý vi phạm\n1. Người nào có hành vi vi phạm các quy định của Luật này và các quy định khác của pháp luật có liên quan đến bảo hiểm y tế thì tùy theo tính chất, mức độ vi phạm mà bị xử lý kỷ luật, xử phạt vi phạm hành chính hoặc bị truy cứu trách nhiệm hình sự, nếu gây thiệt hại",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-109": {
+      "title": "41/2024/QH15 — Điều 109",
+      "excerpt": "Trợ cấp mai táng\n1. Những người sau đây khi chết thì tổ chức, cá nhân lo mai táng được nhận một lần trợ cấp mai táng:\n\na) Người có thời gian đóng bảo hiểm xã hội từ đủ 60 tháng trở lên;\n\nb) Người đang",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-132": {
+      "title": "41/2024/QH15 — Điều 132",
+      "excerpt": "Xử lý vi phạm pháp luật về bảo hiểm xã hội\n1. Cơ quan, tổ chức có hành vi vi phạm quy định của Luật này, tùy theo tính chất, mức độ vi phạm mà bị xử phạt vi phạm hành chính hoặc bị truy cứu trách nhiệm hình sự; nếu gây thiệt hại thì phải bồi thường theo quy định của pháp luật.\n\n2",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-2": {
+      "title": "41/2024/QH15 — Điều 2",
+      "excerpt": "Đối tượng tham gia bảo hiểm xã hội bắt buộc và bảo hiểm xã hội tự nguyện\n1. Người lao động là công dân Việt Nam thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc bao gồm:\n\na) Người làm việc theo hợp đồng lao động không xác định thời hạn, hợp đồng lao động xác định thời hạn có thờ",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-21": {
+      "title": "41/2024/QH15 — Điều 21",
+      "excerpt": "Đối tượng và điều kiện hưởng trợ cấp hưu trí xã hội\n1. Công dân Việt Nam được hưởng trợ cấp hưu trí xã hội khi có đủ các điều kiện sau đây:\n\na) Từ đủ 75 tuổi trở lên;\n\nb) Không hưởng lương hưu hoặc tr",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-22": {
+      "title": "41/2024/QH15 — Điều 22",
+      "excerpt": "Các chế độ, trình tự, thủ tục thực hiện trợ cấp hưu trí xã hội\n1. Mức trợ cấp hưu trí xã hội hằng tháng do Chính phủ quy định phù hợp với điều kiện phát triển kinh tế - xã hội và khả năng của ngân sác",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-23": {
+      "title": "41/2024/QH15 — Điều 23",
+      "excerpt": "Chế độ đối với người lao động không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội\n1. Công dân Việt Nam đủ tuổi nghỉ hưu có thời gian đóng bảo hiểm xã hội nhưng không đủ điều kiện hưởng lương hưu theo quy định của pháp luật và chưa đủ điều kiện hưởng tr",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-27": {
+      "title": "41/2024/QH15 — Điều 27",
+      "excerpt": "Hồ sơ đăng ký tham gia bảo hiểm xã hội bắt buộc và bảo hiểm xã hội tự nguyện\n1. Hồ sơ đăng ký tham gia bảo hiểm xã hội bắt buộc của đối tượng tham gia bảo hiểm xã hội bắt buộc, trừ đối tượng quy định",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-28": {
+      "title": "41/2024/QH15 — Điều 28",
+      "excerpt": "Đăng ký tham gia bảo hiểm xã hội và cấp sổ bảo hiểm xã hội\n1. Người sử dụng lao động có trách nhiệm kê khai và nộp hồ sơ tham gia bảo hiểm xã hội bắt buộc của người lao động theo quy định tại khoản 1 và khoản 2 Điều 27 của Luật này cho cơ quan bảo hiểm xã hội trong thời hạn 30 ng",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-31": {
+      "title": "41/2024/QH15 — Điều 31",
+      "excerpt": "Căn cứ đóng bảo hiểm xã hội\n1. Tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc được quy định như sau:\n\na) Người lao động thuộc đối tượng thực hiện chế độ tiền lương do Nhà nước quy định thì tiền lương làm căn cứ đóng bảo hiểm xã hội là tiền lương tháng theo chức vụ, chức danh",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-33": {
+      "title": "41/2024/QH15 — Điều 33",
+      "excerpt": "Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động\n1. Mức đóng và phương thức đóng của đối tượng quy định tại các điểm a, b, c, d, i, k và l khoản 1 và khoản 2 Điều 2 c",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-34": {
+      "title": "41/2024/QH15 — Điều 34",
+      "excerpt": "Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người sử dụng lao động\n1. Người sử dụng lao động hằng tháng đóng bảo hiểm xã hội bắt buộc tính trên tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc của đối tượng quy định tại các điểm a, b, c, d, i, k và l kh",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-35": {
+      "title": "41/2024/QH15 — Điều 35",
+      "excerpt": "Đôn đốc thực hiện trách nhiệm đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp\n1. Đối với trường hợp quy định tại khoản 1 Điều 38 của Luật này, cơ quan bảo hiểm xã hội có trách nhiệm phát hiện và đôn đốc bằng văn bản.\n\nKhi phát hiện người sử dụng lao động chậm đóng thuộc các t",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-37": {
+      "title": "41/2024/QH15 — Điều 37",
+      "excerpt": "Tạm dừng đóng bảo hiểm xã hội bắt buộc\n1. Tạm dừng đóng vào quỹ hưu trí và tử tuất được quy định như sau:\n\na)[4]  Trong trường hợp người sử dụng lao động gặp khó khăn phải tạm dừng sản xuất, kinh doan",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-38": {
+      "title": "41/2024/QH15 — Điều 38",
+      "excerpt": "Chậm đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp\nChậm đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp là hành vi của người sử dụng lao động thuộc một trong các trường hợp sau đây:\n\n1. Chưa đóng hoặc đóng chưa đầy đủ số tiền phải đóng theo hồ sơ tham gia bảo hiểm xã hộ",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-39": {
+      "title": "41/2024/QH15 — Điều 39",
+      "excerpt": "Trốn đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp\n1. Trốn đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp là hành vi của người sử dụng lao động thuộc một trong các trường hợp sau đây để không đóng hoặc đóng không đầy đủ bảo hiểm xã hội, bảo hiểm thất nghiệp cho người l",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-40": {
+      "title": "41/2024/QH15 — Điều 40",
+      "excerpt": "Biện pháp xử lý hành vi chậm đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp\n1. Bắt buộc đóng đủ số tiền chậm đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội, bảo hiểm thất nghiệp chậm đóng và số ngày chậm đóng vào quỹ bảo hiểm xã hội, quỹ bảo hiểm thất ng",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-41": {
+      "title": "41/2024/QH15 — Điều 41",
+      "excerpt": "Biện pháp xử lý hành vi trốn đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp\n1. Bắt buộc đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội, bảo hiểm thất nghiệp trốn đóng và số ngày trốn đóng vào quỹ bảo hiểm xã hội, quỹ bảo hiểm thất ng",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-67": {
+      "title": "41/2024/QH15 — Điều 67",
+      "excerpt": "Điều chỉnh lương hưu\n1. Lương hưu được điều chỉnh trên cơ sở mức tăng của chỉ số giá tiêu dùng phù hợp với khả năng của ngân sách nhà nước và quỹ bảo hiểm xã hội.\n\n2. Điều chỉnh mức tăng lương h",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-85": {
+      "title": "41/2024/QH15 — Điều 85",
+      "excerpt": "Trợ cấp mai táng\n1. Người sau đây khi chết thì tổ chức, cá nhân lo mai táng được nhận một lần trợ cấp mai táng:\n\na) Đối tượng quy định tại khoản 1 và khoản 2 Điều 2 của Luật này có thời gian đóng bảo",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-9": {
+      "title": "41/2024/QH15 — Điều 9",
+      "excerpt": "Các hành vi bị nghiêm cấm\n1. Chậm đóng, trốn đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp.\n\n2. Chiếm dụng tiền hưởng bảo hiểm xã hội, bảo hiểm thất nghiệp.\n\n3. Cản trở, gây khó khăn hoặc làm thiệt hại đến quyền, lợi ích hợp pháp của đối tượng tham gia, thụ hưởng bảo hiểm x",
+      "url": null,
+      "is_external": false
+    },
+    "45-2019-qh14_dieu-169": {
+      "title": "45/2019/QH14 — Điều 169",
+      "excerpt": "Tuổi nghỉ hưu\n1. Người lao động bảo đảm điều kiện về thời gian đóng bảo hiểm xã hội theo quy định của pháp luật về bảo hiểm xã hội được hưởng lương hưu khi đủ tuổi nghỉ hưu.\n\n2. Tuổi nghỉ hưu của ngườ",
+      "url": null,
+      "is_external": false
+    }
+  }
+}

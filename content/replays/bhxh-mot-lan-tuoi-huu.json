@@ -1,0 +1,970 @@
+{
+  "schema_version": 1,
+  "id": "bhxh-mot-lan-tuoi-huu",
+  "kind": "lookup",
+  "fixture": false,
+  "question": {
+    "vi": "Điều kiện hưởng bảo hiểm xã hội một lần khi đủ tuổi nghỉ hưu?",
+    "en": "What are the conditions for a one-time social-insurance payout at retirement age?"
+  },
+  "run": {
+    "date": "2026-12-02",
+    "source_commit": "e2d6989",
+    "embedder": "BAAI/bge-m3",
+    "reranker": "BAAI/bge-reranker-v2-m3",
+    "model": "qwen2.5:7b-instruct",
+    "hardware": "RTX 3050 6GB / 32GB RAM"
+  },
+  "steps": {
+    "embed": {
+      "ms": 6293.0
+    },
+    "entry_points": {
+      "ms": 0.0,
+      "items": [
+        {
+          "article_id": "41-2024-qh15_dieu-70",
+          "score": 0.7785
+        },
+        {
+          "article_id": "157-2025-nd-cp_dieu-15",
+          "score": 0.7724
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-102",
+          "score": 0.7698
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-64",
+          "score": 0.7432
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-100",
+          "score": 0.7374
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-68",
+          "score": 0.7338
+        },
+        {
+          "article_id": "157-2025-nd-cp_dieu-12",
+          "score": 0.7332
+        },
+        {
+          "article_id": "159-2025-nd-cp_dieu-11",
+          "score": 0.7316
+        },
+        {
+          "article_id": "158-2025-nd-cp_dieu-14",
+          "score": 0.7305
+        },
+        {
+          "article_id": "159-2025-nd-cp_dieu-7",
+          "score": 0.7285
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-65",
+          "score": 0.7151
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-98",
+          "score": 0.7149
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-107",
+          "score": 0.7094
+        },
+        {
+          "article_id": "158-2025-nd-cp_dieu-17",
+          "score": 0.7072
+        },
+        {
+          "article_id": "158-2025-nd-cp_dieu-22",
+          "score": 0.7022
+        }
+      ]
+    },
+    "traversal": {
+      "ms": 117.4,
+      "edges": [
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-12",
+          "to_id": "41-2024-qh15_dieu-33",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-12",
+          "to_id": "49-2019-nd-cp_dieu-3",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-12",
+          "to_id": "157-2025-nd-cp_dieu-22",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-12",
+          "to_id": "157-2025-nd-cp_dieu-1",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-12",
+          "to_id": "16-1999-qh10_dieu-36",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-12",
+          "to_id": "45-2019-qh14_dieu-169",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-12",
+          "to_id": "157-2025-nd-cp_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-15",
+          "to_id": "41-2024-qh15_dieu-70",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-15",
+          "to_id": "157-2025-nd-cp_dieu-12",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-15",
+          "to_id": "41-2024-qh15_dieu-65",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-15",
+          "to_id": "41-2024-qh15_dieu-64",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-15",
+          "to_id": "157-2025-nd-cp_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "41-2024-qh15_dieu-64",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "41-2024-qh15_dieu-34",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "41-2024-qh15_dieu-33",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "41-2024-qh15_dieu-70",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "41-2024-qh15_dieu-67",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "41-2024-qh15_dieu-22",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "158-2025-nd-cp_dieu-11",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "41-2024-qh15_dieu-104",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "41-2024-qh15_dieu-21",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "41-2024-qh15_dieu-98",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "45-2019-qh14_dieu-169",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-14",
+          "to_id": "158-2025-nd-cp_dieu-3",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-17",
+          "to_id": "41-2024-qh15_dieu-104",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-17",
+          "to_id": "158-2025-nd-cp_dieu-15",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-17",
+          "to_id": "41-2024-qh15_dieu-72",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-17",
+          "to_id": "41-2024-qh15_dieu-70",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-17",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-17",
+          "to_id": "41-2024-qh15_dieu-65",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-17",
+          "to_id": "41-2024-qh15_dieu-64",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-22",
+          "to_id": "41-2024-qh15_dieu-21",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-22",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-11",
+          "to_id": "159-2025-nd-cp_dieu-9",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-102",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-100",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-11",
+          "to_id": "159-2025-nd-cp_dieu-10",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-73",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-72",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-65",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-64",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-7",
+          "to_id": "45-2019-qh14_dieu-169",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-100",
+          "to_id": "41-2024-qh15_dieu-98",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-100",
+          "to_id": "41-2024-qh15_dieu-104",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-102",
+          "to_id": "41-2024-qh15_dieu-23",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-102",
+          "to_id": "45-2019-qh14_dieu-169",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-102",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-107",
+          "to_id": "41-2024-qh15_dieu-102",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-107",
+          "to_id": "41-2024-qh15_dieu-106",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-107",
+          "to_id": "41-2024-qh15_dieu-105",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-64",
+          "to_id": "45-2019-qh14_dieu-169",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-64",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-65",
+          "to_id": "41-2024-qh15_dieu-64",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-65",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-68",
+          "to_id": "41-2024-qh15_dieu-65",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-68",
+          "to_id": "41-2024-qh15_dieu-64",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-68",
+          "to_id": "41-2024-qh15_dieu-72",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-70",
+          "to_id": "41-2024-qh15_dieu-23",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-70",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-98",
+          "to_id": "45-2019-qh14_dieu-169",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "157-2025-nd-cp_dieu-2",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-41",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-40",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-34",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-33",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-37",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "158-2025-nd-cp_dieu-9",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-102",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-100",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "158-2025-nd-cp_dieu-10",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-73",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-72",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-65",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-11",
+          "to_id": "41-2024-qh15_dieu-64",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-15",
+          "to_id": "41-2024-qh15_dieu-72",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-15",
+          "to_id": "41-2024-qh15_dieu-109",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-15",
+          "to_id": "158-2025-nd-cp_dieu-14",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-3",
+          "to_id": "158-2025-nd-cp_dieu-7",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-3",
+          "to_id": "41-2024-qh15_dieu-23",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-3",
+          "to_id": "158-2025-nd-cp_dieu-3",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "158-2025-nd-cp_dieu-3",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-10",
+          "to_id": "159-2025-nd-cp_dieu-7",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "159-2025-nd-cp_dieu-9",
+          "to_id": "41-2024-qh15_dieu-102",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-106",
+          "to_id": "41-2024-qh15_dieu-102",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-2",
+          "to_id": "45-2019-qh14_dieu-169",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-2",
+          "to_id": "41-2024-qh15_dieu-33",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-2",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-22",
+          "to_id": "41-2024-qh15_dieu-21",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-23",
+          "to_id": "41-2024-qh15_dieu-109",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-23",
+          "to_id": "41-2024-qh15_dieu-85",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-23",
+          "to_id": "41-2024-qh15_dieu-67",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-23",
+          "to_id": "41-2024-qh15_dieu-22",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-23",
+          "to_id": "41-2024-qh15_dieu-21",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-33",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-34",
+          "to_id": "41-2024-qh15_dieu-33",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-34",
+          "to_id": "41-2024-qh15_dieu-2",
+          "relationship_type": "REFERENCES"
+        },
+        {
+          "from_article_id": "41-2024-qh15_dieu-73",
+          "to_id": "41-2024-qh15_dieu-72",
+          "relationship_type": "REFERENCES"
+        }
+      ],
+      "added_ids": [
+        "157-2025-nd-cp_dieu-1",
+        "157-2025-nd-cp_dieu-2",
+        "157-2025-nd-cp_dieu-22",
+        "158-2025-nd-cp_dieu-10",
+        "158-2025-nd-cp_dieu-11",
+        "158-2025-nd-cp_dieu-15",
+        "158-2025-nd-cp_dieu-3",
+        "158-2025-nd-cp_dieu-7",
+        "158-2025-nd-cp_dieu-9",
+        "159-2025-nd-cp_dieu-10",
+        "159-2025-nd-cp_dieu-9",
+        "16-1999-qh10_dieu-36",
+        "41-2024-qh15_dieu-104",
+        "41-2024-qh15_dieu-105",
+        "41-2024-qh15_dieu-106",
+        "41-2024-qh15_dieu-109",
+        "41-2024-qh15_dieu-2",
+        "41-2024-qh15_dieu-21",
+        "41-2024-qh15_dieu-22",
+        "41-2024-qh15_dieu-23",
+        "41-2024-qh15_dieu-33",
+        "41-2024-qh15_dieu-34",
+        "41-2024-qh15_dieu-37",
+        "41-2024-qh15_dieu-40",
+        "41-2024-qh15_dieu-41",
+        "41-2024-qh15_dieu-67",
+        "41-2024-qh15_dieu-72",
+        "41-2024-qh15_dieu-73",
+        "41-2024-qh15_dieu-85",
+        "45-2019-qh14_dieu-169",
+        "49-2019-nd-cp_dieu-3"
+      ]
+    },
+    "rerank": {
+      "ms": 37454.4,
+      "before": [
+        "41-2024-qh15_dieu-70",
+        "157-2025-nd-cp_dieu-15",
+        "41-2024-qh15_dieu-102",
+        "41-2024-qh15_dieu-64",
+        "41-2024-qh15_dieu-100",
+        "41-2024-qh15_dieu-68",
+        "157-2025-nd-cp_dieu-12",
+        "159-2025-nd-cp_dieu-11",
+        "158-2025-nd-cp_dieu-14",
+        "159-2025-nd-cp_dieu-7",
+        "41-2024-qh15_dieu-65",
+        "41-2024-qh15_dieu-98",
+        "41-2024-qh15_dieu-107",
+        "158-2025-nd-cp_dieu-17",
+        "158-2025-nd-cp_dieu-22"
+      ],
+      "after": [
+        {
+          "article_id": "41-2024-qh15_dieu-102",
+          "score": 0.9958
+        },
+        {
+          "article_id": "158-2025-nd-cp_dieu-22",
+          "score": 0.9922
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-70",
+          "score": 0.9918
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-68",
+          "score": 0.9866
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-100",
+          "score": 0.9863
+        },
+        {
+          "article_id": "157-2025-nd-cp_dieu-15",
+          "score": 0.984
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-98",
+          "score": 0.9819
+        },
+        {
+          "article_id": "158-2025-nd-cp_dieu-14",
+          "score": 0.9794
+        },
+        {
+          "article_id": "159-2025-nd-cp_dieu-7",
+          "score": 0.9773
+        },
+        {
+          "article_id": "41-2024-qh15_dieu-107",
+          "score": 0.9639
+        }
+      ]
+    },
+    "answer": {
+      "ms": 38174.8,
+      "text_vi": "Điều kiện hưởng bảo hiểm xã hội một lần khi đủ tuổi nghỉ hưu theo quy định tại Điều 70, 102-2024-qh15 là:\n\n1. Đủ tuổi nghỉ hưu theo quy định tại khoản 2 Điều 169 của Bộ luật Lao động nhưng có thời gian đóng bảo hiểm xã hội chưa đủ 15 năm mà không tiếp tục tham gia bảo hiểm xã hội.\n\nTrường hợp này, người lao động có thể lựa chọn hưởng trợ cấp hằng tháng theo quy định tại Điều 23 của Luật này.",
+      "summary_en": "At retirement age you may take a lump-sum social-insurance payout only when you have under 15 years of contributions and therefore do not qualify for a monthly pension."
+    },
+    "guardrails": {
+      "hallucinated_citations": [],
+      "temporal_warnings": []
+    }
+  },
+  "articles": {
+    "157-2025-nd-cp_dieu-1": {
+      "title": "157/2025/ND-CP — Điều 1",
+      "excerpt": "Phạm vi điều chỉnh\nNghị định này quy định chi tiết và biện pháp thi hành một số điều của Luật Bảo hiểm xã hội số 41/2024/QH15 về bảo hiểm xã hội bắt buộc đối với quân nhân, công an nhân dân, dân quân",
+      "url": null,
+      "is_external": false
+    },
+    "157-2025-nd-cp_dieu-12": {
+      "title": "157/2025/ND-CP — Điều 12",
+      "excerpt": "Đối tượng và điều kiện hưởng lương hưu\n1. Người lao động quy định tại khoản 1, khoản 2 và khoản 3 Điều 2 Nghị định này khi nghỉ việc, có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 15 năm trở lên được hưởng lương hưu nếu thuộc một trong các trường hợp sau:\n\na) Có tuổi thấp hơn ",
+      "url": null,
+      "is_external": false
+    },
+    "157-2025-nd-cp_dieu-15": {
+      "title": "157/2025/ND-CP — Điều 15",
+      "excerpt": "Hưởng bảo hiểm xã hội một lần\n1. Người lao động quy định tại khoản 1, khoản 2 và khoản 3 Điều 2 Nghị định này khi phục viên, xuất ngũ, thôi việc mà có yêu cầu thì được hưởng bảo hiểm xã hội một lần nếu thuộc một trong các trường hợp sau:\n\na) Không đủ điều kiện hưởng lương hưu hằn",
+      "url": null,
+      "is_external": false
+    },
+    "157-2025-nd-cp_dieu-2": {
+      "title": "157/2025/ND-CP — Điều 2",
+      "excerpt": "Đối tượng áp dụng\n1. Người lao động quy định tại điểm d, điểm đ khoản 1 Điều 2 Luật Bảo hiểm xã hội.\n\n2. Người lao động quy định tại điểm e khoản 1 Điều 2 Luật Bảo hiểm xã hội.\n\n3. Người lao động quy",
+      "url": null,
+      "is_external": false
+    },
+    "157-2025-nd-cp_dieu-22": {
+      "title": "157/2025/ND-CP",
+      "excerpt": "",
+      "url": null,
+      "is_external": true
+    },
+    "158-2025-nd-cp_dieu-10": {
+      "title": "158/2025/ND-CP — Điều 10",
+      "excerpt": "Tạm dừng đóng vào quỹ hưu trí và tử tuất theo quy định tại khoản 1 và khoản 3 Điều 37 của Luật Bảo hiểm xã hội\n1. Người sử dụng lao động được xem xét tạm dừng đóng vào quỹ hưu trí và tử tuất khi thuộc",
+      "url": null,
+      "is_external": false
+    },
+    "158-2025-nd-cp_dieu-11": {
+      "title": "158/2025/ND-CP — Điều 11",
+      "excerpt": "Tạm dừng đóng bảo hiểm xã hội bắt buộc theo quy định tại khoản 2 và 3 Điều 37 của Luật Bảo hiểm xã hội\n1. Cán bộ, công chức, viên chức đang tham gia bảo hiểm xã hội bắt buộc mà bị tạm giam, tạm đình c",
+      "url": null,
+      "is_external": false
+    },
+    "158-2025-nd-cp_dieu-14": {
+      "title": "158/2025/ND-CP — Điều 14",
+      "excerpt": "Hưởng bảo hiểm xã hội một lần\nHưởng bảo hiểm xã hội một lần thực hiện theo quy định tại Điều 70 của Luật Bảo hiểm xã hội và được quy định chi tiết như sau:\n\n1. Người lao động hưởng bảo hiểm xã hội một lần trong trường hợp quy định tại điểm đ khoản 1 Điều 70 của Luật Bảo hiểm xã h",
+      "url": null,
+      "is_external": false
+    },
+    "158-2025-nd-cp_dieu-15": {
+      "title": "158/2025/ND-CP — Điều 15",
+      "excerpt": "Mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần\nMức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần thực hiện theo q",
+      "url": null,
+      "is_external": false
+    },
+    "158-2025-nd-cp_dieu-17": {
+      "title": "158/2025/ND-CP — Điều 17",
+      "excerpt": "Chế độ hưu trí đối với người vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thời gian đóng bảo hiểm xã hội bắt buộc\n1. Người lao động vừa có thời gian đóng bảo hiểm xã hội tự nguyện vừa có thời gian đóng bảo hiểm xã hội bắt buộc thì thời gian tính hưởng chế độ hưu trí là ",
+      "url": null,
+      "is_external": false
+    },
+    "158-2025-nd-cp_dieu-22": {
+      "title": "158/2025/ND-CP — Điều 22",
+      "excerpt": "Đối tượng và điều kiện hưởng\n1. Đối tượng áp dụng là người lao động theo quy định tại khoản 1 Điều 2 của Luật Bảo hiểm xã hội đủ tuổi nghỉ hưu có thời gian đóng bảo hiểm xã hội nhưng không đủ điều kiện hưởng lương hưu theo quy định của pháp luật và chưa đủ điều kiện hưởng trợ cấp",
+      "url": null,
+      "is_external": false
+    },
+    "158-2025-nd-cp_dieu-3": {
+      "title": "158/2025/ND-CP — Điều 3",
+      "excerpt": "Đối tượng tham gia bảo hiểm xã hội bắt buộc\n1. Người lao động thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc thực hiện theo quy định tại các điểm a, b, c, g, h, i, k, l, m và n khoản 1 và khoản 2 Đ",
+      "url": null,
+      "is_external": false
+    },
+    "158-2025-nd-cp_dieu-7": {
+      "title": "158/2025/ND-CP — Điều 7",
+      "excerpt": "Tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc\nTiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc được thực hiện theo quy định tại khoản 1 Điều 31 của Luật Bảo hiểm xã hội và được quy định chi t",
+      "url": null,
+      "is_external": false
+    },
+    "158-2025-nd-cp_dieu-9": {
+      "title": "158/2025/ND-CP — Điều 9",
+      "excerpt": "Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động, người sử dụng lao động\nMức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động, người sử",
+      "url": null,
+      "is_external": false
+    },
+    "159-2025-nd-cp_dieu-10": {
+      "title": "159/2025/ND-CP — Điều 10",
+      "excerpt": "Điều chỉnh thu nhập tháng đã đóng bảo hiểm xã hội\n1. Thu nhập tháng đã đóng bảo hiểm xã hội sau điều chỉnh của từng năm bằng thu nhập tháng đã đóng bảo hiểm xã hội của từng năm nhân với hệ số điều chỉ",
+      "url": null,
+      "is_external": false
+    },
+    "159-2025-nd-cp_dieu-11": {
+      "title": "159/2025/ND-CP — Điều 11",
+      "excerpt": "Chế độ hưu trí đối với người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đóng bảo hiểm xã hội tự nguyện\n1. Người vừa có thời gian đóng bảo hiểm xã hội bắt buộc vừa có thời gian đóng bảo hiểm xã hội tự nguyện thì thời gian tính hưởng chế độ hưu trí là tổng thời",
+      "url": null,
+      "is_external": false
+    },
+    "159-2025-nd-cp_dieu-7": {
+      "title": "159/2025/ND-CP — Điều 7",
+      "excerpt": "Mức đóng của phương thức đóng một lần cho thời gian đóng bảo hiểm xã hội còn thiếu để đủ điều kiện hưởng lương hưu\n1. Người tham gia bảo hiểm xã hội tự nguyện đã đủ tuổi nghỉ hưu theo quy định tại khoản 2 Điều 169 của Bộ luật Lao động nhưng thời gian đóng bảo hiểm xã hội còn thiế",
+      "url": null,
+      "is_external": false
+    },
+    "159-2025-nd-cp_dieu-9": {
+      "title": "159/2025/ND-CP — Điều 9",
+      "excerpt": "Bảo hiểm xã hội một lần\n1. Mức hưởng bảo hiểm xã hội một lần của một trong các trường hợp quy định tại các điểm a, b và đ khoản 1 Điều 102 của Luật Bảo hiểm xã hội được xác định như sau:\n\nMH = TC - M",
+      "url": null,
+      "is_external": false
+    },
+    "16-1999-qh10_dieu-36": {
+      "title": "16-1999-qh10",
+      "excerpt": "",
+      "url": null,
+      "is_external": true
+    },
+    "41-2024-qh15_dieu-100": {
+      "title": "41/2024/QH15 — Điều 100",
+      "excerpt": "Trợ cấp một lần khi nghỉ hưu\n1. Lao động nam có thời gian đóng bảo hiểm xã hội cao hơn 35 năm, lao động nữ có thời gian đóng bảo hiểm xã hội cao hơn 30 năm thì khi nghỉ hưu, ngoài lương hưu còn được hưởng trợ cấp một lần.\n\n2. Mức hưởng trợ cấp một lần cho mỗi năm đóng cao hơn quy",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-102": {
+      "title": "41/2024/QH15 — Điều 102",
+      "excerpt": "Hưởng bảo hiểm xã hội một lần\n1. Đối tượng quy định tại khoản 4 Điều 2 của Luật này mà có yêu cầu thì được hưởng bảo hiểm xã hội một lần nếu thuộc một trong các trường hợp sau đây:\n\na) Đủ tuổi nghỉ hưu theo quy định tại khoản 2 Điều 169 của Bộ luật Lao động nhưng có thời gian đón",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-104": {
+      "title": "41/2024/QH15 — Điều 104",
+      "excerpt": "Mức bình quân thu nhập làm căn cứ đóng bảo hiểm xã hội tự nguyện\n1. Mức bình quân thu nhập làm căn cứ đóng bảo hiểm xã hội tự nguyện được tính bằng bình quân các mức thu nhập làm căn cứ đóng bảo hiểm",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-105": {
+      "title": "41/2024/QH15 — Điều 105",
+      "excerpt": "Hồ sơ đề nghị hưởng lương hưu đối với người tham gia bảo hiểm xã hội tự nguyện\nHồ sơ đề nghị hưởng lương hưu đối với người tham gia bảo hiểm xã hội tự nguyện bao gồm sổ bảo hiểm xã hội và văn bản đề n",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-106": {
+      "title": "41/2024/QH15 — Điều 106",
+      "excerpt": "Hồ sơ đề nghị hưởng bảo hiểm xã hội một lần\n1. Hồ sơ đề nghị hưởng bảo hiểm xã hội một lần bao gồm:\n\na) Sổ bảo hiểm xã hội;\n\nb) Văn bản đề nghị hưởng bảo hiểm xã hội một lần của người lao động.\n\n2. Tr",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-107": {
+      "title": "41/2024/QH15 — Điều 107",
+      "excerpt": "Giải quyết hưởng lương hưu, bảo hiểm xã hội một lần đối với người đang bảo lưu thời gian đóng bảo hiểm xã hội, người tham gia bảo hiểm xã hội tự nguyện\n1. Trong thời hạn 20 ngày trước thời điểm đủ điều kiện hưởng lương hưu, người đang bảo lưu thời gian đóng bảo hiểm xã hội, người",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-109": {
+      "title": "41/2024/QH15 — Điều 109",
+      "excerpt": "Trợ cấp mai táng\n1. Những người sau đây khi chết thì tổ chức, cá nhân lo mai táng được nhận một lần trợ cấp mai táng:\n\na) Người có thời gian đóng bảo hiểm xã hội từ đủ 60 tháng trở lên;\n\nb) Người đang",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-2": {
+      "title": "41/2024/QH15 — Điều 2",
+      "excerpt": "Đối tượng tham gia bảo hiểm xã hội bắt buộc và bảo hiểm xã hội tự nguyện\n1. Người lao động là công dân Việt Nam thuộc đối tượng tham gia bảo hiểm xã hội bắt buộc bao gồm:\n\na) Người làm việc theo hợp đ",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-21": {
+      "title": "41/2024/QH15 — Điều 21",
+      "excerpt": "Đối tượng và điều kiện hưởng trợ cấp hưu trí xã hội\n1. Công dân Việt Nam được hưởng trợ cấp hưu trí xã hội khi có đủ các điều kiện sau đây:\n\na) Từ đủ 75 tuổi trở lên;\n\nb) Không hưởng lương hưu hoặc tr",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-22": {
+      "title": "41/2024/QH15 — Điều 22",
+      "excerpt": "Các chế độ, trình tự, thủ tục thực hiện trợ cấp hưu trí xã hội\n1. Mức trợ cấp hưu trí xã hội hằng tháng do Chính phủ quy định phù hợp với điều kiện phát triển kinh tế - xã hội và khả năng của ngân sác",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-23": {
+      "title": "41/2024/QH15 — Điều 23",
+      "excerpt": "Chế độ đối với người lao động không đủ điều kiện hưởng lương hưu và chưa đủ tuổi hưởng trợ cấp hưu trí xã hội\n1. Công dân Việt Nam đủ tuổi nghỉ hưu có thời gian đóng bảo hiểm xã hội nhưng không đủ điề",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-33": {
+      "title": "41/2024/QH15 — Điều 33",
+      "excerpt": "Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người lao động\n1. Mức đóng và phương thức đóng của đối tượng quy định tại các điểm a, b, c, d, i, k và l khoản 1 và khoản 2 Điều 2 c",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-34": {
+      "title": "41/2024/QH15 — Điều 34",
+      "excerpt": "Mức đóng, phương thức và thời hạn đóng bảo hiểm xã hội bắt buộc của người sử dụng lao động\n1. Người sử dụng lao động hằng tháng đóng bảo hiểm xã hội bắt buộc tính trên tiền lương làm căn cứ đóng bảo h",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-37": {
+      "title": "41/2024/QH15 — Điều 37",
+      "excerpt": "Tạm dừng đóng bảo hiểm xã hội bắt buộc\n1. Tạm dừng đóng vào quỹ hưu trí và tử tuất được quy định như sau:\n\na)[4]  Trong trường hợp người sử dụng lao động gặp khó khăn phải tạm dừng sản xuất, kinh doan",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-40": {
+      "title": "41/2024/QH15 — Điều 40",
+      "excerpt": "Biện pháp xử lý hành vi chậm đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp\n1. Bắt buộc đóng đủ số tiền chậm đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội, bảo hiểm thất ngh",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-41": {
+      "title": "41/2024/QH15 — Điều 41",
+      "excerpt": "Biện pháp xử lý hành vi trốn đóng bảo hiểm xã hội bắt buộc, bảo hiểm thất nghiệp\n1. Bắt buộc đóng đủ số tiền trốn đóng; nộp số tiền bằng 0,03%/ngày tính trên số tiền bảo hiểm xã hội, bảo hiểm thất ngh",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-64": {
+      "title": "41/2024/QH15 — Điều 64",
+      "excerpt": "Đối tượng và điều kiện hưởng lương hưu\n1. Đối tượng quy định tại các điểm a, b, c, g, h, i, k, l, m và n khoản 1 và khoản 2 Điều 2 của Luật này khi nghỉ việc có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 15 năm trở lên thì được hưởng lương hưu nếu thuộc một trong các trường hợ",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-65": {
+      "title": "41/2024/QH15 — Điều 65",
+      "excerpt": "Đối tượng và điều kiện hưởng lương hưu khi suy giảm khả năng lao động\n1. Đối tượng quy định tại các điểm a, b, c, g, h, i, k, l, m và n khoản 1 và khoản 2 Điều 2 của Luật này khi nghỉ việc có thời gian đóng bảo hiểm xã hội bắt buộc từ đủ 20 năm trở lên thì được hưởng lương hưu vớ",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-67": {
+      "title": "41/2024/QH15 — Điều 67",
+      "excerpt": "Điều chỉnh lương hưu\n1. Lương hưu được điều chỉnh trên cơ sở mức tăng của chỉ số giá tiêu dùng phù hợp với khả năng của ngân sách nhà nước và quỹ bảo hiểm xã hội.\n\n2. Điều chỉnh mức tăng lương h",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-68": {
+      "title": "41/2024/QH15 — Điều 68",
+      "excerpt": "Trợ cấp một lần khi nghỉ hưu\n1. Lao động nam có thời gian đóng bảo hiểm xã hội cao hơn 35 năm, lao động nữ có thời gian đóng bảo hiểm xã hội cao hơn 30 năm thì khi nghỉ hưu, ngoài lương hưu còn được hưởng trợ cấp một lần.\n\n2. Mức hưởng trợ cấp một lần cho mỗi năm đóng cao hơn quy",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-70": {
+      "title": "41/2024/QH15 — Điều 70",
+      "excerpt": "Hưởng bảo hiểm xã hội một lần\n1. Đối tượng quy định tại khoản 1 Điều 2 của Luật này đã chấm dứt tham gia bảo hiểm xã hội mà có đề nghị thì được hưởng bảo hiểm xã hội một lần nếu thuộc một trong các trường hợp sau đây:\n\na) Đủ tuổi hưởng lương hưu mà chưa đủ 15 năm đóng bảo hiểm xã",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-72": {
+      "title": "41/2024/QH15 — Điều 72",
+      "excerpt": "Mức bình quân tiền lương làm căn cứ đóng bảo hiểm xã hội để tính lương hưu, trợ cấp một lần\n1. Người lao động thuộc đối tượng thực hiện chế độ tiền lương do Nhà nước quy định có toàn bộ thời gian đóng",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-73": {
+      "title": "41/2024/QH15 — Điều 73",
+      "excerpt": "Điều chỉnh tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc\n1. Tiền lương làm căn cứ đóng bảo hiểm xã hội bắt buộc để tính mức bình quân quy định tại Điều 72 của Luật này của người lao động thuộc đ",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-85": {
+      "title": "41/2024/QH15 — Điều 85",
+      "excerpt": "Trợ cấp mai táng\n1. Người sau đây khi chết thì tổ chức, cá nhân lo mai táng được nhận một lần trợ cấp mai táng:\n\na) Đối tượng quy định tại khoản 1 và khoản 2 Điều 2 của Luật này có thời gian đóng bảo",
+      "url": null,
+      "is_external": false
+    },
+    "41-2024-qh15_dieu-98": {
+      "title": "41/2024/QH15 — Điều 98",
+      "excerpt": "Đối tượng và điều kiện hưởng lương hưu\nNgười tham gia bảo hiểm xã hội tự nguyện được hưởng lương hưu khi đủ tuổi nghỉ hưu theo quy định tại khoản 2 Điều 169 của Bộ luật Lao động và có thời gian đóng bảo hiểm xã hội từ đủ 15 năm trở lên.",
+      "url": null,
+      "is_external": false
+    },
+    "45-2019-qh14_dieu-169": {
+      "title": "45/2019/QH14 — Điều 169",
+      "excerpt": "Tuổi nghỉ hưu\n1. Người lao động bảo đảm điều kiện về thời gian đóng bảo hiểm xã hội theo quy định của pháp luật về bảo hiểm xã hội được hưởng lương hưu khi đủ tuổi nghỉ hưu.\n\n2. Tuổi nghỉ hưu của ngườ",
+      "url": null,
+      "is_external": false
+    },
+    "49-2019-nd-cp_dieu-3": {
+      "title": "49-2019-nd-cp",
+      "excerpt": "",
+      "url": null,
+      "is_external": true
+    }
+  }
+}
